@@ -2,7 +2,7 @@
   "Navbar": {
     "home": "Home",
     "catalog": "Catalog",
-    "services": "Services",
+    "services": "About us",
     "about": "About us",
     "partnership": "Partnership",
     "faq": "FAQ",
@@ -94,10 +94,22 @@
     "title": "Why people trust us",
     "brandsAria": "Partner brands",
     "stats": {
-      "years": { "value": "15+", "label": "Years on the market" },
-      "sold": { "value": "3,500+", "label": "Vehicles sold" },
-      "clients": { "value": "1,200+", "label": "Satisfied clients" },
-      "import": { "value": "100%", "label": "Official import" }
+      "years": {
+        "value": "15+",
+        "label": "Years on the market"
+      },
+      "sold": {
+        "value": "3,500+",
+        "label": "Vehicles sold"
+      },
+      "clients": {
+        "value": "1,200+",
+        "label": "Satisfied clients"
+      },
+      "import": {
+        "value": "100%",
+        "label": "Official import"
+      }
     }
   },
   "ServicesSection": {
@@ -179,73 +191,112 @@
   },
   "ServicesPage": {
     "metaTitle": "Services",
-    "title": "Our services",
-    "subtitle": "A full range of commercial vehicle import services from Europe — from customs clearance to delivery.",
-    "services": {
-      "customs": {
-        "title": "Customs clearance",
-        "description": "Complete customs documentation for smooth import from EU countries.",
+    "eyebrow": "Services",
+    "title": "From import to handover",
+    "subtitle": "Yard sales, financing, workshop prep and refit — one deal desk for commercial vehicles.",
+    "aboutEyebrow": "About us",
+    "aboutTitle": "We are MTruck",
+    "aboutLede": "A Ukrainian commercial-vehicle company. We work with businesses that need trucks on the line: fleets, carriers, agri and service — not casual retail.",
+    "aboutKicker": "Who we are",
+    "aboutSign": "MTruck · Lutsk",
+    "aboutTiles": {
+      "fleets": {
+        "title": "Built for fleets",
+        "text": "Carriers, agri, construction and service companies. Vehicles for the route — not a ‘whatever arrived’ shop window."
+      },
+      "inhouse": {
+        "title": "One responsibility",
+        "text": "Not a classifieds board and not a chain of resellers. One team runs the deal."
+      },
+      "talk": {
+        "title": "Talk shop",
+        "text": "Mileage, chassis, bodywork, fleet economics. No slogans and no ‘best prices in Europe’."
+      },
+      "home": {
+        "title": "Lutsk, Ukraine",
+        "text": "This is the company’s base. Vehicle viewing — only by appointment with a manager."
+      }
+    },
+    "groups": {
+      "commerce": "Sales",
+      "workshop": "Preparation",
+      "commerceHint": "Import, yard sales and financing support.",
+      "workshopHint": "In-house workshop prep and refit for your fleet."
+    },
+    "items": {
+      "sale": {
+        "title": "Import and sales",
+        "description": "Trucks, tractor units and trailers — imported to Ukraine and sold from our yard or on request.",
+        "body": "Every unit is screened for history, condition and paperwork. You see availability on the storefront and get support from reservation to handover.",
         "features": {
-          "f1": "Document preparation and filing",
-          "f2": "Customs duties and excise",
-          "f3": "Border escort support",
-          "f4": "Registration certificate"
+          "f1": "Sourcing and inspection in the EU",
+          "f2": "Customs clearance and certification",
+          "f3": "Handover from our Lutsk yard",
+          "f4": "Dedicated manager through the deal"
         }
       },
-      "maintenance": {
-        "title": "Technical service",
-        "description": "Pre-sale inspection and servicing by certified technicians.",
+      "finance": {
+        "title": "Credit and leasing",
+        "description": "Specialists guide credit or leasing — structured around your fleet and budget.",
+        "body": "The site shows an indicative payment on each vehicle. Final terms are agreed with finance partners after your inquiry — not a self-serve loan shop.",
         "features": {
-          "f1": "Full diagnostics",
-          "f2": "Fluids replacement",
-          "f3": "Chassis inspection",
-          "f4": "Roadworthiness prep"
+          "f1": "Credit and leasing for commercial vehicles",
+          "f2": "Indicative payment on the product page",
+          "f3": "Flexible down payment and term",
+          "f4": "Paperwork with the bank / lessor"
         }
       },
-      "leasing": {
-        "title": "Leasing and financing",
-        "description": "Flexible leasing and financing solutions tailored to your business.",
+      "workshop": {
+        "title": "Workshop preparation",
+        "description": "Every unit is prepared at our workshops before sale — diagnostics, fluids, chassis, ready to work.",
+        "body": "We hand over a line-ready machine, not “as arrived from Europe”. Scope is agreed per vehicle type and customer needs.",
         "features": {
-          "f1": "Down payment from 20%",
-          "f2": "Terms up to 60 months",
-          "f3": "Minimal paperwork",
-          "f4": "Decision in 1 day"
+          "f1": "Full diagnostics before handover",
+          "f2": "Fluids and consumables",
+          "f3": "Chassis and brake check",
+          "f4": "Prep for inspection / registration"
         }
       },
-      "delivery": {
-        "title": "Delivery",
-        "description": "Delivery from European dealers directly to your location in Ukraine.",
+      "refit": {
+        "title": "Refit",
+        "description": "Adapt vehicles to your business: body, superstructure, equipment.",
+        "body": "For fleets that need a working setup, not a stock configuration. Scope and timeline are fixed before work starts.",
         "features": {
-          "f1": "Driven under own power",
-          "f2": "Tow truck / car carrier",
-          "f3": "Cargo insurance",
-          "f4": "Delivery tracking"
+          "f1": "Bodies and superstructures to brief",
+          "f2": "Cab and chassis equipment",
+          "f3": "Spec sign-off with the client",
+          "f4": "Workshop QA before delivery"
         }
       }
     },
-    "advantagesTitle": "Why choose us",
+    "advantagesEyebrow": "Why MTruck",
+    "advantagesTitle": "Why fleets choose us",
+    "advantagesLede": "Clean paperwork, fast import and personal support — without extra middlemen.",
     "advantages": {
       "guarantee": {
-        "title": "Guarantee",
-        "description": "Legal clarity of the deal and verified vehicle history."
+        "title": "Assurance",
+        "description": "Clean deal paperwork and verified vehicle history."
       },
       "speed": {
         "title": "Speed",
-        "description": "Typical import timelines — 7–14 days after confirmation."
+        "description": "Typical import lead time — 7–14 days after confirmation."
       },
       "support": {
         "title": "Support",
-        "description": "A personal manager at every stage of the deal."
+        "description": "A dedicated manager at every deal stage."
       },
       "europe": {
         "title": "Europe",
-        "description": "Partners in Germany, the Netherlands, and Belgium."
+        "description": "Partners in Germany, the Netherlands and Belgium."
       }
     },
+    "ctaEyebrow": "Next",
     "ctaTitle": "Ready to work together?",
-    "ctaSubtitle": "Browse the catalog or contact us — we will match a solution to your fleet.",
+    "ctaSubtitle": "Browse the catalog or leave an inquiry — we will match a solution to your fleet.",
     "ctaCatalog": "Browse catalog",
-    "ctaContact": "Contact us"
+    "ctaContact": "Contact us",
+    "heroStatDays": "7–14 days",
+    "heroStatEurope": "DE · NL · BE"
   },
   "FaqSection": {
     "eyebrow": "FAQ",
@@ -327,11 +378,11 @@
     },
     "address": {
       "label": "Address",
-      "value": "Kyiv, Ukraine\nPeremohy Avenue, 1"
+      "value": "Kyiv, Ukraine"
     },
     "hours": {
       "label": "Working hours",
-      "value": "Mon–Fri: 09:00–18:00\nSat: 10:00–15:00"
+      "value": "Mon–Fri: 09:00–18:00\nSat–Sun: closed"
     }
   },
   "Pages": {
@@ -372,7 +423,7 @@
       "value": "info@m-truck.ua",
       "href": "mailto:info@m-truck.ua"
     },
-    "address": "Kyiv, Peremohy Avenue, 1",
+    "address": "Kyiv, Ukraine",
     "hours": "Mon–Fri: 9:00–18:00",
     "telegramCta": "Telegram",
     "copyright": "© {year} M-TRUCK. All rights reserved.",
@@ -881,7 +932,6 @@
     "productPagePreviewTitle": "Details card preview",
     "productPagePreviewHeading": "Detailed specs",
     "productPagePreviewEmpty": "Add a tab and fields to see the preview.",
-
     "productPageKeyFactsTitle": "Key facts",
     "productPageKeyFactsHint": "Fields under the price on the product page for folder “{folder}”. TEXT AREA fields are excluded.",
     "productPageKeyFactsMax": "Max slots",
@@ -1090,10 +1140,6 @@
     "priceWithVat": "Incl. VAT",
     "priceWithoutVat": "Excl. VAT",
     "vatAmount": "VAT",
-    "wasPrice": "Was",
-    "priceWithVat": "Incl. VAT",
-    "priceWithoutVat": "Excl. VAT",
-    "vatAmount": "VAT",
     "wasPrice": "Was"
   },
   "CatalogAdmin": {
@@ -1231,7 +1277,6 @@
     "productNameTemplateGroupName": "Product name",
     "productNameTemplatePreview": "How the name will look",
     "productNameTemplatePreviewEmpty": "Add fields below",
-
     "productNameTemplateSave": "Save name template",
     "productNameTemplateSaved": "Name template saved",
     "productNameTemplateSavedRegenerated": "Template saved. Regenerated names: {count}.",
@@ -1405,5 +1450,38 @@
   "Metadata": {
     "title": "MTruck — commercial truck sales",
     "description": "Catalog of trucks and commercial vehicles. Selection, consulting, and deal support."
+  },
+  "ContactPage": {
+    "metaTitle": "Contact",
+    "eyebrow": "Contact",
+    "title": "We’ll help you choose",
+    "subtitle": "Import of commercial vehicles from Europe and workshop preparation. We reply during business hours.",
+    "phoneCta": "Call us",
+    "telegramCta": "Message on Telegram",
+    "phone": {
+      "label": "Phone",
+      "value": "+380 44 123 45 67",
+      "href": "tel:+380441234567"
+    },
+    "email": {
+      "label": "Email",
+      "value": "info@m-truck.ua",
+      "href": "mailto:info@m-truck.ua"
+    },
+    "address": {
+      "label": "Address",
+      "value": "Kyiv, Ukraine"
+    },
+    "hours": {
+      "label": "Working hours",
+      "value": "Mon–Fri: 09:00–18:00\nSat–Sun: closed"
+    },
+    "formTitle": "Request a callback",
+    "formLede": "Leave your number — we will call back during business hours and help you choose a truck.",
+    "formLedeKnownPhone": "We will call you during business hours on the number in your account and help you choose a truck.",
+    "visitEyebrow": "Office",
+    "visitTitle": "Working hours",
+    "visitLede": "We work weekdays, Monday to Friday. Saturday and Sunday are days off. Vehicle viewing by appointment with a manager.",
+    "directions": "Directions"
   }
 }

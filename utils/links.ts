@@ -7,7 +7,6 @@ export const siteNav = [
   { href: "/", key: "home" },
   { href: "/products", key: "catalog" },
   { href: "/services", key: "services" },
-  { href: "/about", key: "about" },
   { href: "/partnership", key: "partnership" },
   { href: "/faq", key: "faq" },
   { href: "/contact", key: "contacts" },

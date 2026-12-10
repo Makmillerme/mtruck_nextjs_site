@@ -2,7 +2,7 @@
   "Navbar": {
     "home": "Startseite",
     "catalog": "Katalog",
-    "services": "Leistungen",
+    "services": "Über uns",
     "about": "Über uns",
     "partnership": "Partnerschaft",
     "faq": "FAQ",
@@ -94,10 +94,22 @@
     "title": "Warum man uns vertraut",
     "brandsAria": "Partnermarken",
     "stats": {
-      "years": { "value": "15+", "label": "Jahre am Markt" },
-      "sold": { "value": "3,500+", "label": "Fahrzeuge verkauft" },
-      "clients": { "value": "1,200+", "label": "Zufriedene Kunden" },
-      "import": { "value": "100%", "label": "Offizieller Import" }
+      "years": {
+        "value": "15+",
+        "label": "Jahre am Markt"
+      },
+      "sold": {
+        "value": "3,500+",
+        "label": "Fahrzeuge verkauft"
+      },
+      "clients": {
+        "value": "1,200+",
+        "label": "Zufriedene Kunden"
+      },
+      "import": {
+        "value": "100%",
+        "label": "Offizieller Import"
+      }
     }
   },
   "ServicesSection": {
@@ -179,73 +191,112 @@
   },
   "ServicesPage": {
     "metaTitle": "Leistungen",
-    "title": "Unsere Leistungen",
-    "subtitle": "Das volle Spektrum beim Import von Nutzfahrzeugen aus Europa — von der Zollabfertigung bis zur Lieferung.",
-    "services": {
-      "customs": {
-        "title": "Zollabfertigung",
-        "description": "Vollständige Zolldokumentation für einen reibungslosen Import aus EU-Ländern.",
+    "eyebrow": "Leistungen",
+    "title": "Vom Import bis zur Übergabe",
+    "subtitle": "Verkauf vom Hof, Finanzierung, Werkstattvorbereitung und Umbau — eine Begleitung für Nutzfahrzeuge.",
+    "aboutEyebrow": "Über uns",
+    "aboutTitle": "Wir sind MTruck",
+    "aboutLede": "Ein ukrainisches Nutzfahrzeug-Unternehmen. Wir arbeiten mit Betrieben, die Technik auf die Linie brauchen: Flotten, Speditionen, Agrar und Service — kein Gelegenheits-Einzelhandel.",
+    "aboutKicker": "Wer wir sind",
+    "aboutSign": "MTruck · Luzk",
+    "aboutTiles": {
+      "fleets": {
+        "title": "Für Flotten",
+        "text": "Speditionen, Agrar, Bau und Service. Technik für die Tour — kein Schaufenster «was gerade kam»."
+      },
+      "inhouse": {
+        "title": "Eine Verantwortung",
+        "text": "Kein Kleinanzeigen-Brett und keine Zwischenhändlerkette. Ein Team führt den Deal."
+      },
+      "talk": {
+        "title": "Sprache der Technik",
+        "text": "Laufleistung, Rahmen, Aufbau, Flottenökonomie. Keine Slogans und keine «besten Preise Europas»."
+      },
+      "home": {
+        "title": "Luzk, Ukraine",
+        "text": "Hier sitzt das Unternehmen. Besichtigung — nur nach Termin mit dem Manager."
+      }
+    },
+    "groups": {
+      "commerce": "Verkauf",
+      "workshop": "Vorbereitung",
+      "commerceHint": "Import, Hofverkauf und Finanzierungsbegleitung.",
+      "workshopHint": "Werkstattvorbereitung und Umbau für Ihre Flotte."
+    },
+    "items": {
+      "sale": {
+        "title": "Import und Verkauf",
+        "description": "Zugmaschinen, Lkw und Anhänger — Import nach Ukraine und Verkauf vom Hof oder auf Anfrage.",
+        "body": "Jede Einheit wird nach Historie, Zustand und Papieren geprüft. Verfügbarkeit sehen Sie im Katalog; Begleitung von Reservierung bis Übergabe.",
         "features": {
-          "f1": "Vorbereitung und Einreichung der Dokumente",
-          "f2": "Zollabgaben und Verbrauchsteuer",
-          "f3": "Begleitung an der Grenze",
-          "f4": "Zulassungsbescheinigung"
+          "f1": "Beschaffung und Prüfung in der EU",
+          "f2": "Zoll und Zertifizierung",
+          "f3": "Übergabe vom Hof in Luzk",
+          "f4": "Persönlicher Manager für den Deal"
         }
       },
-      "maintenance": {
-        "title": "Technischer Service",
-        "description": "Verkaufsvorbereitung und Wartung durch zertifizierte Techniker.",
+      "finance": {
+        "title": "Kredit und Leasing",
+        "description": "Begleitung von Kredit oder Leasing — abgestimmt auf Flotte und Budget.",
+        "body": "Auf der Fahrzeugseite sehen Sie eine Richtzahlung. Finale Konditionen klären wir mit Finanzierungspartnern nach Anfrage.",
         "features": {
-          "f1": "Umfassende Diagnose",
-          "f2": "Wechsel der Betriebsstoffe",
-          "f3": "Fahrwerksprüfung",
-          "f4": "Vorbereitung auf die HU"
+          "f1": "Kredit und Leasing für Nutzfahrzeuge",
+          "f2": "Richtzahlung auf der Produktseite",
+          "f3": "Flexible Anzahlung und Laufzeit",
+          "f4": "Unterlagen mit Bank / Leasinggeber"
         }
       },
-      "leasing": {
-        "title": "Leasing und Finanzierung",
-        "description": "Flexible Leasing- und Finanzierungslösungen, angepasst an Ihr Unternehmen.",
+      "workshop": {
+        "title": "Werkstattvorbereitung",
+        "description": "Jede Technik wird vor dem Verkauf vorbereitet — Diagnose, Flüssigkeiten, Fahrwerk, einsatzbereit.",
+        "body": "Ziel ist ein einsatzbereites Fahrzeug, nicht „wie aus Europa angekommen“. Umfang je nach Typ und Kundenwunsch.",
         "features": {
-          "f1": "Anzahlung ab 20%",
-          "f2": "Laufzeit bis 60 Monate",
-          "f3": "Minimaler Papierkram",
-          "f4": "Entscheidung in 1 Tag"
+          "f1": "Volldiagnose vor Übergabe",
+          "f2": "Flüssigkeiten und Verschleißteile",
+          "f3": "Fahrwerk- und Bremsenprüfung",
+          "f4": "Vorbereitung auf Prüfung / Zulassung"
         }
       },
-      "delivery": {
-        "title": "Lieferung",
-        "description": "Lieferung von europäischen Händlern direkt an Ihren Standort in der Ukraine.",
+      "refit": {
+        "title": "Umbau",
+        "description": "Anpassung an Ihren Betrieb: Aufbau, Ausstattung, Konfiguration.",
+        "body": "Für Flotten, die eine Arbeitslösung brauchen — Umfang und Termin vor Start der Arbeiten fixiert.",
         "features": {
-          "f1": "Unter eigener Kraft",
-          "f2": "Abschlepper / Autotransporter",
-          "f3": "Transportversicherung",
-          "f4": "Sendungsverfolgung"
+          "f1": "Aufbauten nach Briefing",
+          "f2": "Kabine und Fahrgestell",
+          "f3": "Freigabe der Spezifikation",
+          "f4": "Qualitätskontrolle in der Werkstatt"
         }
       }
     },
+    "advantagesEyebrow": "Warum MTruck",
     "advantagesTitle": "Warum man uns wählt",
+    "advantagesLede": "Saubere Papiere, schneller Import und persönliche Begleitung — ohne Extra-Zwischenhändler.",
     "advantages": {
       "guarantee": {
-        "title": "Garantie",
-        "description": "Rechtliche Sauberkeit des Geschäfts und geprüfte Fahrzeughistorie."
+        "title": "Sicherheit",
+        "description": "Saubere Vertragsunterlagen und geprüfte Historie."
       },
       "speed": {
-        "title": "Geschwindigkeit",
-        "description": "Typische Importzeiten — 7–14 Tage nach Bestätigung."
+        "title": "Tempo",
+        "description": "Typische Importzeit — 7–14 Tage nach Bestätigung."
       },
       "support": {
         "title": "Support",
-        "description": "Persönlicher Manager in jeder Phase des Geschäfts."
+        "description": "Persönlicher Manager in jeder Phase."
       },
       "europe": {
         "title": "Europa",
-        "description": "Partner in Deutschland, den Niederlanden und Belgien."
+        "description": "Partner in DE, NL und BE."
       }
     },
+    "ctaEyebrow": "Weiter",
     "ctaTitle": "Bereit zur Zusammenarbeit?",
-    "ctaSubtitle": "Wählen Sie Fahrzeuge im Katalog oder kontaktieren Sie uns — wir finden die passende Lösung für Ihre Flotte.",
-    "ctaCatalog": "Katalog ansehen",
-    "ctaContact": "Kontakt aufnehmen"
+    "ctaSubtitle": "Katalog öffnen oder Anfrage senden — wir finden die Lösung für Ihre Flotte.",
+    "ctaCatalog": "Zum Katalog",
+    "ctaContact": "Kontakt aufnehmen",
+    "heroStatDays": "7–14 Tage",
+    "heroStatEurope": "DE · NL · BE"
   },
   "FaqSection": {
     "eyebrow": "FAQ",
@@ -327,11 +378,11 @@
     },
     "address": {
       "label": "Adresse",
-      "value": "Kiew, Ukraine\nPeremohy-Prospekt, 1"
+      "value": "Kiew, Ukraine"
     },
     "hours": {
       "label": "Öffnungszeiten",
-      "value": "Mo–Fr: 09:00–18:00\nSa: 10:00–15:00"
+      "value": "Mo–Fr: 09:00–18:00\nSa–So: geschlossen"
     }
   },
   "Pages": {
@@ -372,7 +423,7 @@
       "value": "info@m-truck.ua",
       "href": "mailto:info@m-truck.ua"
     },
-    "address": "Kiew, Peremohy-Prospekt, 1",
+    "address": "Kiew, Ukraine",
     "hours": "Mo–Fr: 9:00–18:00",
     "telegramCta": "Telegram",
     "copyright": "© {year} M-TRUCK. Alle Rechte vorbehalten.",
@@ -881,7 +932,6 @@
     "productPagePreviewTitle": "Vorschau der Detailkarte",
     "productPagePreviewHeading": "Detaillierte Merkmale",
     "productPagePreviewEmpty": "Tab und Felder hinzufügen, um die Vorschau zu sehen.",
-
     "productPageKeyFactsTitle": "Kurzmerkmale",
     "productPageKeyFactsHint": "Felder unter dem Preis auf der Produktseite für Ordner „{folder}“. TEXT AREA ist ausgeschlossen.",
     "productPageKeyFactsMax": "Max. Slots",
@@ -1227,7 +1277,6 @@
     "productNameTemplateGroupName": "Produktname",
     "productNameTemplatePreview": "So sieht der Name aus",
     "productNameTemplatePreviewEmpty": "Felder unten hinzufügen",
-
     "productNameTemplateSave": "Namensvorlage speichern",
     "productNameTemplateSaved": "Namensvorlage gespeichert",
     "productNameTemplateSavedRegenerated": "Vorlage gespeichert. Namen neu erzeugt: {count}.",
@@ -1401,5 +1450,38 @@
   "Metadata": {
     "title": "MTruck — Nutzfahrzeugverkauf",
     "description": "Katalog von Lkw und Nutzfahrzeugen. Auswahl, Beratung und Kaufbegleitung."
+  },
+  "ContactPage": {
+    "metaTitle": "Kontakt",
+    "eyebrow": "Kontakt",
+    "title": "Wir helfen bei der Auswahl",
+    "subtitle": "Import von Nutzfahrzeugen aus Europa und Vorbereitung in der Werkstatt. Wir antworten während der Geschäftszeiten.",
+    "phoneCta": "Anrufen",
+    "telegramCta": "Per Telegram schreiben",
+    "phone": {
+      "label": "Telefon",
+      "value": "+380 44 123 45 67",
+      "href": "tel:+380441234567"
+    },
+    "email": {
+      "label": "E-Mail",
+      "value": "info@m-truck.ua",
+      "href": "mailto:info@m-truck.ua"
+    },
+    "address": {
+      "label": "Adresse",
+      "value": "Kiew, Ukraine"
+    },
+    "hours": {
+      "label": "Öffnungszeiten",
+      "value": "Mo–Fr: 09:00–18:00\nSa–So: geschlossen"
+    },
+    "formTitle": "Rückruf anfordern",
+    "formLede": "Hinterlassen Sie Ihre Nummer — wir rufen während der Geschäftszeiten zurück und helfen bei der Auswahl.",
+    "formLedeKnownPhone": "Wir rufen Sie während der Geschäftszeiten unter der Nummer aus Ihrem Konto an und helfen bei der Auswahl.",
+    "visitEyebrow": "Büro",
+    "visitTitle": "Öffnungszeiten",
+    "visitLede": "Wir arbeiten unter der Woche, Montag bis Freitag. Samstag und Sonntag sind frei. Besichtigung nur nach Vereinbarung mit dem Manager.",
+    "directions": "Route"
   }
 }

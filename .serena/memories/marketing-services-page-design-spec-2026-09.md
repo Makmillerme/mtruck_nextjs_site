@@ -1,8 +1,16 @@
-## Services page (/services) — implemented 2026-09-08
+## Services page (/services) — visual composition 2026-11-27
 
-- Path in this repo: `app/[locale]/services/page.tsx` (not `app/(marketing)/…`); Header/Footer via locale layout
-- Content: `components/services-page.tsx`
-- Shell: `.page-content` in `app/globals.css` (max 1280px, clamp X/Y); layout unwraps via `has-[.page-content]:contents`
-- No eyebrow; H1 «Наші послуги» + muted sub; grid 1→md:2 service cards (rounded-lg 48px icons, feature dots)
-- Inset advantages `bg-secondary rounded-2xl`; CTA buttons → `/products` + `/contact` (catalog = products route)
-- i18n: `ServicesPage` uk/en/de; metadata `metaTitle`
+Route: `app/[locale]/services/page.tsx` → `components/services-page.tsx`
+
+### Section rhythm (different widget per band)
+1. **Hero** `services-hero.tsx` — 12-col split: SectionIntro left + `hero.webp` panel with glass stats (`heroStatDays`, `heroStatEurope`)
+2. **`#sale`** `sale-bento.tsx` — pastel; asymmetric bento: wide sale (photo strip + checklist 2-col) + navy finance rail + catalog CTA
+3. **`#workshop`** `workshop-rows.tsx` — white; alternating rows (photo+pills / text+giant index plate)
+4. **Advantages** `advantage-strip.tsx` — hairline 4-col strip (no bordered squares)
+5. **CTA** `services-cta.tsx` — navy `data-header-surface="dark"`; photo + intro + catalog/inverse inquiry
+
+### Rules
+- One radius `rounded-sm`, one photo asset, Manrope + mono indexes, `Lu*`
+- Deep links `#sale` / `#workshop` preserved
+- UI Lab: `services-page` section uses the same blocks
+- Removed: `service-offer-card.tsx`, `advantage-tile.tsx` (uniform squares)

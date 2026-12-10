@@ -8,6 +8,8 @@ export default function SectionIntro({
   lede,
   align = "start",
   tone = "light",
+  titleAs = "h2",
+  layout = "chessboard",
   className,
 }: {
   id?: string;
@@ -16,10 +18,48 @@ export default function SectionIntro({
   lede?: string;
   align?: "start" | "end";
   tone?: "light" | "dark";
+  /** Page-level intros use h1; section teasers stay h2. */
+  titleAs?: "h1" | "h2";
+  /**
+   * `chessboard` — full-bleed 12-col title/lede split (homepage sections).
+   * `stack` — vertical stack for narrow columns (split heroes / CTA rails).
+   */
+  layout?: "chessboard" | "stack";
   className?: string;
 }) {
   const end = align === "end";
   const dark = tone === "dark";
+  const TitleTag = titleAs;
+  const stack = layout === "stack";
+
+  const eyebrowClass = cn(
+    "mb-3 font-mono text-xs font-medium uppercase tracking-[0.22em]",
+    dark ? "text-background/60" : "text-muted-foreground"
+  );
+  const titleClass = cn(
+    "text-3xl font-black tracking-tight md:text-4xl lg:text-[2.75rem] lg:leading-[1.12]",
+    dark ? "text-background" : "text-foreground"
+  );
+  const ledeClass = cn(
+    "max-w-xl text-base leading-relaxed lg:text-lg",
+    dark ? "text-background/70" : "text-muted-foreground",
+    !stack && "lg:col-span-7",
+    !stack && (end ? "lg:col-start-1 lg:row-start-1" : "lg:justify-self-end")
+  );
+
+  if (stack) {
+    return (
+      <header className={cn("flex flex-col gap-4", end && "items-end text-right", className)}>
+        <div>
+          <p className={eyebrowClass}>{eyebrow}</p>
+          <TitleTag id={id} className={titleClass}>
+            {title}
+          </TitleTag>
+        </div>
+        {lede ? <p className={ledeClass}>{lede}</p> : null}
+      </header>
+    );
+  }
 
   return (
     <header
@@ -34,35 +74,12 @@ export default function SectionIntro({
           end && "lg:col-start-8 lg:text-right"
         )}
       >
-        <p
-          className={cn(
-            "mb-3 font-mono text-xs font-medium uppercase tracking-[0.22em]",
-            dark ? "text-background/60" : "text-muted-foreground"
-          )}
-        >
-          {eyebrow}
-        </p>
-        <h2
-          id={id}
-          className={cn(
-            "text-3xl font-black tracking-tight md:text-4xl lg:text-[2.75rem] lg:leading-[1.12]",
-            dark ? "text-background" : "text-foreground"
-          )}
-        >
+        <p className={eyebrowClass}>{eyebrow}</p>
+        <TitleTag id={id} className={titleClass}>
           {title}
-        </h2>
+        </TitleTag>
       </div>
-      {lede ? (
-        <p
-          className={cn(
-            "max-w-xl text-base leading-relaxed lg:col-span-7 lg:text-lg",
-            dark ? "text-background/70" : "text-muted-foreground",
-            end ? "lg:col-start-1 lg:row-start-1" : "lg:justify-self-end"
-          )}
-        >
-          {lede}
-        </p>
-      ) : null}
+      {lede ? <p className={ledeClass}>{lede}</p> : null}
     </header>
   );
 }

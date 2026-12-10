@@ -151,9 +151,11 @@
 
 **Дата:** 2026-09-11
 
-**Суть:** Головна вже шле на `/services#sale` і `/services#workshop`, але якорі відсутні, сторінка ще Lucide-картки шаблону. Перезбір під UI Lab, коли дійдемо до внутрішніх сторінок.
+**Оновлено:** 2026-11-27
 
-**Статус:** Відкладено
+**Суть:** Головна шле на `/services#sale` і `/services#workshop`. Сторінку перезібрано під канон головної: SectionIntro, editorial bands sale/finance/workshop/refit, Lu*, navy CTA; якорі на місці.
+
+**Статус:** Готово
 
 ## Admin optimistic / cache-first mutations
 

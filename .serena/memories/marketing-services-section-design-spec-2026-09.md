@@ -24,5 +24,5 @@ Each group header row now has a pill link to `/services#sale` / `/services#works
 5. Pastel — Contact (`bg-secondary`)
 6. Navy — Footer (`bg-foreground`, `data-header-surface="dark"`)
 
-## Out of scope
-`/services` (`ServicesPage` / `services-page.tsx`) still lists old customs/delivery cards. Align when that route gets its detailed redesign (homepage stays short/teaser per user; full detail lives on dedicated pages, not built yet).
+## /services detail page
+Redesigned 2026-11-27 — see `mem:marketing-services-page-design-spec-2026-09`. Homepage teaser stays short; deep links `#sale` / `#workshop` resolve on the dedicated page.

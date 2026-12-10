@@ -127,6 +127,10 @@ import UiLabPdp from "@/components/dev/ui-lab-pdp";
 import UiLabAccountOrders from "@/components/dev/ui-lab-account-orders";
 import UiLabAdminPaginationDemo from "@/components/dev/ui-lab-admin-pagination";
 import UiLabOrderAddedSheetDemo from "@/components/dev/ui-lab-order-added-sheet";
+import UiLabAuth from "@/components/dev/ui-lab-auth";
+import UiLabContactPage from "@/components/dev/ui-lab-contact-page";
+import UiLabServicesPage from "@/components/dev/ui-lab-services-page";
+import UiLabVisual from "@/components/dev/ui-lab-visual";
 import CategoryFinderPanel from "@/components/catalog/CategoryFinderPanel";
 import { cn } from "@/lib/utils";
 import {
@@ -379,6 +383,16 @@ export default function UiLab({ children }: { children?: ReactNode }) {
             </Empty>
           ) : null}
 
+          <LabGate id="auth" visibleIds={visibleIds}>
+            <Section
+              id="auth"
+              title="Вхід / реєстрація"
+              hint="Full-bleed hero + scrim, лого + tagline, elevated Card. Google лише з NEXT_PUBLIC_GOOGLE_AUTH."
+            >
+              <UiLabAuth />
+            </Section>
+          </LabGate>
+
           <LabGate id="logo" visibleIds={visibleIds}>
             <Section
               id="logo"
@@ -421,6 +435,35 @@ export default function UiLab({ children }: { children?: ReactNode }) {
               hint="Скло на .site-header-glass, хамелеон на .site-header. Light на white/pastel, dark на photo/navy. Без нижньої риски."
             >
               <UiLabHeader />
+            </Section>
+          </LabGate>
+
+          <LabGate id="services-page" visibleIds={visibleIds}>
+            <Section
+              id="services-page"
+              title="Сторінка Послуги"
+              hint="Editorial /services: SectionIntro, #sale/#workshop, Lu*, navy CTA."
+            >
+              <UiLabServicesPage />
+            </Section>
+          </LabGate>
+          <LabGate id="contact-page" visibleIds={visibleIds}>
+            <Section
+              id="contact-page"
+              title="Сторінка Контакти"
+              hint="/contact: navy line-field + inquiry card, visit strip."
+            >
+              <UiLabContactPage />
+            </Section>
+          </LabGate>
+
+          <LabGate id="line-ornament" visibleIds={visibleIds}>
+            <Section
+              id="line-ornament"
+              title="Лінії"
+              hint="Ролі в потоці (маркер, риска, контур, рамка, рейка, фокус) + octilinear 0°/45°/90°. Не поле з /contact."
+            >
+              <UiLabVisual />
             </Section>
           </LabGate>
 

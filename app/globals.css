@@ -351,8 +351,23 @@ body [data-radix-popper-content-wrapper] {
 html:has(#hero),
 html:has(#hero) body,
 html:has(#partners),
-html:has(#partners) body {
+html:has(#partners) body,
+html:has(#auth-atmosphere),
+html:has(#auth-atmosphere) body,
+html:has(#contact-atmosphere),
+html:has(#contact-atmosphere) body,
+html:has(#about),
+html:has(#about) body {
   background-color: #061020;
+}
+
+/* Auth: kill document scrollbar / stable gutter (was blue strip on the right). */
+html:has(#auth-atmosphere) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+html:has(#auth-atmosphere) body {
+  overflow: hidden;
 }
 
 .site-header,
@@ -406,9 +421,15 @@ html:has(#partners) body {
 
 html:has(#hero) .site-header:not([data-surface="light"]),
 html:has(#partners) .site-header:not([data-surface="light"]),
+html:has(#auth-atmosphere) .site-header:not([data-surface="light"]),
+html:has(#contact-atmosphere) .site-header:not([data-surface="light"]),
+html:has(#about) .site-header:not([data-surface="light"]),
 .site-header[data-surface="dark"],
 html:has(#hero) .site-header-glass:not([data-surface="light"]),
 html:has(#partners) .site-header-glass:not([data-surface="light"]),
+html:has(#auth-atmosphere) .site-header-glass:not([data-surface="light"]),
+html:has(#contact-atmosphere) .site-header-glass:not([data-surface="light"]),
+html:has(#about) .site-header-glass:not([data-surface="light"]),
 .site-header-glass[data-surface="dark"] {
   --header-ink: hsl(0 0% 100%);
   --header-glass: rgb(6 16 32 / 0.34);
@@ -447,11 +468,15 @@ html:has(#partners) .site-header-glass:not([data-surface="light"]),
 }
 
 html:has(#hero) .site-header-glass:not([data-surface="light"]),
-html:has(#partners) .site-header-glass:not([data-surface="light"]) {
+html:has(#partners) .site-header-glass:not([data-surface="light"]),
+html:has(#auth-atmosphere) .site-header-glass:not([data-surface="light"]),
+html:has(#contact-atmosphere) .site-header-glass:not([data-surface="light"]),
+html:has(#about) .site-header-glass:not([data-surface="light"]) {
   box-shadow:
     0 -8px 0 var(--header-cap),
     0 1px 0 transparent;
 }
+
 
 .site-header svg {
   color: inherit;

@@ -1,3 +1,4 @@
+import AuthPageShell from "@/components/auth/auth-page-shell";
 import SignInForm from "@/components/auth/SignInForm";
 
 interface SignInPageProps {
@@ -9,8 +10,8 @@ export default async function SignInPage(props: SignInPageProps) {
   const redirectUrl = searchParams?.redirect_url || "/products";
 
   return (
-    <div className="page-content flex flex-1 flex-col items-center justify-center">
+    <AuthPageShell>
       <SignInForm redirectUrl={redirectUrl} />
-    </div>
+    </AuthPageShell>
   );
 }

@@ -2,6 +2,7 @@ export const LAB_CATEGORIES = [
   { id: "all", label: "Усі" },
   { id: "layout", label: "Розмітка" },
   { id: "brand", label: "Бренд" },
+  { id: "visual", label: "Візуал та ефекти" },
   { id: "icons", label: "Іконки" },
   { id: "buttons", label: "Кнопки" },
   { id: "fields", label: "Поля" },
@@ -50,6 +51,14 @@ export const LAB_SECTION_META: LabSectionMeta[] = [
       "pagination пагінація page pagesize 9 10 18 20 30 36 каталог products dropdown",
   },
   {
+    id: "auth",
+    category: "brand",
+    title: "Вхід / реєстрація",
+    hint: "Full-bleed hero + scrim, elevated Card (бренд у Navbar). Google лише з NEXT_PUBLIC_GOOGLE_AUTH.",
+    keywords:
+      "auth sign-in sign-up login реєстрація вхід google oauth better-auth brand hero atmosphere картка",
+  },
+  {
     id: "logo",
     category: "brand",
     title: "Лого",
@@ -64,6 +73,30 @@ export const LAB_SECTION_META: LabSectionMeta[] = [
     hint: "Скло на .site-header-glass, хамелеон на .site-header. Light на white/pastel, dark на photo/navy. Без нижньої риски.",
     keywords:
       "header хедер navbar скло glass blur backdrop хамелеон sticky",
+  },
+  {
+    id: "services-page",
+    category: "brand",
+    title: "Сторінка Про нас",
+    hint: "/services: navy «Про нас» (intro + hairline 2×2) → hero split → sale bento → workshop rows → advantage strip → inset navy CTA.",
+    keywords:
+      "services послуги про нас about tiles navy sale workshop finance refit bento hero split composition editorial",
+  },
+  {
+    id: "contact-page",
+    category: "brand",
+    title: "Сторінка Контакти",
+    hint: "/contact: octilinear yard on navy + inquiry card, visit strip. Not a Services clone.",
+    keywords:
+      "contact contacts контакти line field atmosphere form telegram phone visit hours directions",
+  },
+  {
+    id: "line-ornament",
+    category: "visual",
+    title: "Лінії",
+    hint: "In-flow line roles + homepage #services grid + octilinear 0/45/90 + /contact yard + /services about plate.",
+    keywords:
+      "visual ефекти lines лінії octilinear hairline fillet chamfer фаска скоба underline frame field фон орнамент 45 services послуги divide separator сітка маркер підкреслення контур рамка рейка фокус layout потік",
   },
   {
     id: "homepage-close",

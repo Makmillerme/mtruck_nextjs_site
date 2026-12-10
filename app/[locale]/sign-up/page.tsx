@@ -1,9 +1,17 @@
+import AuthPageShell from "@/components/auth/auth-page-shell";
 import SignUpForm from "@/components/auth/SignUpForm";
 
-export default function SignUpPage() {
+interface SignUpPageProps {
+  searchParams?: Promise<{ redirect_url?: string }>;
+}
+
+export default async function SignUpPage(props: SignUpPageProps) {
+  const searchParams = await props.searchParams;
+  const redirectUrl = searchParams?.redirect_url || "/products";
+
   return (
-    <div className="page-content flex flex-1 flex-col items-center justify-center">
-      <SignUpForm />
-    </div>
+    <AuthPageShell>
+      <SignUpForm redirectUrl={redirectUrl} />
+    </AuthPageShell>
   );
 }
