@@ -6,7 +6,7 @@ Route: `app/[locale]/services/page.tsx` → `components/services-page.tsx`
 1. **Hero** `services-hero.tsx` — 12-col split: SectionIntro left + `hero.webp` panel with glass stats (`heroStatDays`, `heroStatEurope`)
 2. **`#sale`** `sale-bento.tsx` — pastel; asymmetric bento: wide sale (photo strip + checklist 2-col) + navy finance rail + catalog CTA
 3. **`#workshop`** `workshop-rows.tsx` — white; alternating rows (photo+pills / text+giant index plate)
-4. **Advantages** `advantage-strip.tsx` — hairline 4-col strip (no bordered squares)
+4. **Advantages** `advantage-strip.tsx` — hairline tiles (`gap-px`, same grammar as #about)
 5. **CTA** `services-cta.tsx` — navy `data-header-surface="dark"`; photo + intro + catalog/inverse inquiry
 
 ### Rules

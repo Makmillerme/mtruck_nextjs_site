@@ -1,7 +1,7 @@
 import Logo from "@/components/navbar/Logo";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { SITE_TELEGRAM_URL } from "@/lib/site-contact";
+import { getSiteSettings } from "@/lib/site/settings";
 import { siteNav } from "@/utils/links";
 import { getTranslations } from "next-intl/server";
 import { FaTelegram } from "react-icons/fa";
@@ -19,11 +19,12 @@ export default async function Footer() {
   const t = await getTranslations("Footer");
   const tNav = await getTranslations("Navbar");
   const year = new Date().getFullYear();
+  const site = await getSiteSettings();
 
   return (
     <footer
       data-header-surface="dark"
-      className="mt-auto bg-foreground text-background"
+      className="mt-auto min-w-0 overflow-x-hidden bg-foreground text-background"
     >
       <section aria-label={t("aria")} className="page-container py-8 md:py-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
@@ -33,7 +34,7 @@ export default async function Footer() {
           </div>
 
           <div className="flex min-w-0 flex-1 flex-col gap-5 lg:max-w-2xl lg:items-end">
-            <nav aria-label={t("navAria")} className="flex flex-wrap items-center gap-1 lg:justify-end">
+            <nav aria-label={t("navAria")} className="flex max-w-full flex-wrap items-center gap-1 lg:justify-end">
               {siteNav.map((item) => (
                 <Link key={item.href} href={item.href} className={footerNavClass}>
                   {tNav(item.key)}
@@ -43,29 +44,29 @@ export default async function Footer() {
 
             <ul className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2 lg:justify-end">
               <li>
-                <a href={t("phone.href")} className="inline-flex items-center gap-2.5 text-sm text-background/80 hover:text-background">
+                <a href={site.phoneHref} className="inline-flex items-center gap-2.5 text-sm text-background/80 hover:text-background">
                   <LuPhone className="size-5 shrink-0 text-background/80" aria-hidden />
-                  {t("phone.value")}
+                  {site.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={t("email.href")} className="inline-flex items-center gap-2.5 text-sm text-background/80 hover:text-background">
+                <a href={site.emailHref} className="inline-flex items-center gap-2.5 text-sm text-background/80 hover:text-background">
                   <LuMail className="size-5 shrink-0 text-background/80" aria-hidden />
-                  {t("email.value")}
+                  {site.email}
                 </a>
               </li>
               <li className="inline-flex items-start gap-2.5 text-sm text-background/80 sm:items-center">
                 <LuMapPin className="mt-0.5 size-5 shrink-0 text-background/80 sm:mt-0" aria-hidden />
-                <span className="whitespace-pre-line sm:whitespace-normal">{t("address")}</span>
+                <span className="whitespace-pre-line sm:whitespace-normal">{site.address}</span>
               </li>
-              <li className="inline-flex items-center gap-2.5 text-sm text-background/80">
-                <LuClock className="size-5 shrink-0 text-background/80" aria-hidden />
-                {t("hours")}
+              <li className="inline-flex items-start gap-2.5 text-sm text-background/80 sm:items-center">
+                <LuClock className="mt-0.5 size-5 shrink-0 text-background/80 sm:mt-0" aria-hidden />
+                <span className="whitespace-pre-line">{site.hours}</span>
               </li>
             </ul>
 
             <Button asChild variant="inverse" size="sm">
-              <a href={SITE_TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+              <a href={site.telegramUrl} target="_blank" rel="noopener noreferrer">
                 <FaTelegram className="size-4" aria-hidden />
                 {t("telegramCta")}
               </a>

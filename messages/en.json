@@ -167,25 +167,25 @@
     },
     "cta": "Leave a request"
   },
-  "SalesCases": {
-    "eyebrow": "Deliveries",
-    "title": "Recent deliveries",
-    "subtitle": "From Europe — already running in Ukrainian fleets.",
-    "cases": {
-      "lviv": {
-        "model": "Scania R450 · 2019",
-        "route": "NL → UA",
-        "buyer": "Haulier, Lviv"
+  "HaulDirections": {
+    "eyebrow": "Directions",
+    "title": "What we bring",
+    "subtitle": "Trucks, trailers and special equipment from Europe — including what is not on the yard yet.",
+    "directions": {
+      "cargo": {
+        "kicker": "Category",
+        "title": "Trucks",
+        "lede": "Tractors, flats, vans and other cargo trucks — matched to your route."
       },
-      "kyiv": {
-        "model": "DAF XF 480 · 2021",
-        "route": "DE → UA",
-        "buyer": "Fleet operator, Kyiv"
+      "trailers": {
+        "kicker": "Category",
+        "title": "Trailers",
+        "lede": "Curtainsiders, reefers, platforms — built around your cargo."
       },
-      "odesa": {
-        "model": "MAN TGX 18.500 · 2020",
-        "route": "PL → UA",
-        "buyer": "Construction company, Odesa"
+      "special": {
+        "kicker": "Category",
+        "title": "Special equipment",
+        "lede": "Tippers, cranes, bodies — often sourced on request, not from stock."
       }
     }
   },
@@ -359,9 +359,10 @@
     "title": "Request a callback",
     "subtitle": "Leave your number — a manager will call back during business hours and help you choose a truck.",
     "subtitleKnownPhone": "A manager will call you during business hours on the number in your account and help you choose a truck.",
-    "phonePlaceholder": "+380 XX XXX XX XX",
+    "phonePlaceholder": "+38 (0XX) XXX XX XX",
     "messageLabel": "Message",
     "messagePlaceholder": "Describe your request (optional)…",
+    "messagePlaceholderRequired": "Describe your request…",
     "submit": "Send",
     "privacy": "By tapping the button, you agree to the <privacy>Privacy Policy</privacy>.",
     "infoTitle": "Contact information",
@@ -378,7 +379,7 @@
     },
     "address": {
       "label": "Address",
-      "value": "Kyiv, Ukraine"
+      "value": "Lutsk"
     },
     "hours": {
       "label": "Working hours",
@@ -423,7 +424,7 @@
       "value": "info@m-truck.ua",
       "href": "mailto:info@m-truck.ua"
     },
-    "address": "Kyiv, Ukraine",
+    "address": "Lutsk",
     "hours": "Mon–Fri: 9:00–18:00",
     "telegramCta": "Telegram",
     "copyright": "© {year} M-TRUCK. All rights reserved.",
@@ -708,7 +709,7 @@
     "clientCodeCopyFailed": "Could not copy client number",
     "phoneLabel": "Phone",
     "phoneHint": "Extra identifier. You can add or change it anytime.",
-    "requestPhonePlaceholder": "+380 XX XXX XX XX",
+    "requestPhonePlaceholder": "+38 (0XX) XXX XX XX",
     "requestPhoneHint": "No phone on your profile yet — add one so a manager can reach you."
   },
   "Favorites": {
@@ -766,6 +767,7 @@
     "notificationsInquiry": "Callback request",
     "notificationsVehicleRequest": "Product request",
     "catalog": "CMS",
+    "cmsGeneral": "General",
     "cmsDataModel": "Data model",
     "cmsUiEditor": "UI editor",
     "cmsUiEditorStub": "Coming soon: catalog filter, card preview and product card layout. Placeholder for now.",
@@ -793,6 +795,10 @@
     "userName": "Name",
     "phone": "Phone",
     "additionalPhones": "Additional phone numbers",
+    "additionalPhoneRemoveTitle": "Remove phone number?",
+    "additionalPhoneRemoveDescription": "{phone} will be removed from additional numbers. This cannot be undone.",
+    "additionalPhoneRemoved": "Additional phone removed",
+    "additionalPhoneMissing": "That phone is already gone",
     "role": "Role",
     "roleUser": "Customer",
     "roleManager": "Manager",
@@ -998,6 +1004,33 @@
     "leafFolderOnly": "Layout can only be saved on a product leaf category.",
     "noFolderEmptyTree": "No folders in the catalog. Create a folder in the data model.",
     "previewDemoName": "Sample vehicle"
+  },
+  "SiteSettingsAdmin": {
+    "title": "General",
+    "sectionRegion": "Region",
+    "regionCode": "Region code",
+    "regionCodeHint": "e.g. UA — site country/market.",
+    "sectionLanguages": "Languages",
+    "enabledLocales": "Enabled languages",
+    "enabledLocalesHint": "Disabled languages are hidden in the switcher; direct URLs redirect to the default language.",
+    "defaultLocale": "Default language",
+    "sectionContacts": "Contacts",
+    "phoneDisplay": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Working hours",
+    "telegramUrl": "Telegram URL",
+    "sectionCompany": "Company",
+    "companyName": "Name",
+    "companyLegalName": "Legal name",
+    "companyTaxId": "Tax ID",
+    "save": "Save",
+    "saving": "Saving…",
+    "toastSaved": "Settings saved",
+    "errorVALIDATION": "Check the form fields",
+    "errorDEFAULT_LOCALE": "Default language must be among the enabled ones",
+    "errorLOCALES_REQUIRED": "Enable at least one language",
+    "errorSAVE_FAILED": "Could not save"
   },
   "FinanceAdmin": {
     "title": "Finance",
@@ -1470,7 +1503,7 @@
     },
     "address": {
       "label": "Address",
-      "value": "Kyiv, Ukraine"
+      "value": "Lutsk"
     },
     "hours": {
       "label": "Working hours",

@@ -6,6 +6,8 @@ import {
 } from "@/lib/finance/settings";
 import { listBuyerVisibleCurrencies } from "@/lib/finance/currencies";
 import { anyRootAllowsBuyerSwitch } from "@/lib/finance/root-pricing";
+import { getSiteSettings } from "@/lib/site/settings";
+import type { AppLocale } from "@/lib/site/types";
 import { loadNavbarStaffNotifications } from "@/utils/actions";
 import { getSession, getUserRole, isStaffRole } from "@/utils/session";
 import type { SessionUser } from "@/utils/session";
@@ -86,6 +88,16 @@ async function Navbar() {
     currencySwitcher = null;
   }
 
+  let phoneHref = "tel:+380441234567";
+  let enabledLocales: AppLocale[] = ["uk", "en", "de"];
+  try {
+    const site = await getSiteSettings();
+    phoneHref = site.phoneHref;
+    enabledLocales = site.enabledLocales;
+  } catch {
+    // keep defaults
+  }
+
   return (
     <ShopNavbar
       user={user}
@@ -93,6 +105,8 @@ async function Navbar() {
       unreadInquiryCount={unreadInquiryCount}
       notificationItems={notificationItems}
       currencySwitcher={currencySwitcher}
+      phoneHref={phoneHref}
+      enabledLocales={enabledLocales}
     />
   );
 }

@@ -13,6 +13,7 @@ import NotificationsButton, {
 import OrdersButton from "@/components/navbar/OrdersButton";
 import { Button } from "@/components/ui/button";
 import { Link, usePathname } from "@/i18n/navigation";
+import type { AppLocale } from "@/lib/site/types";
 import { cn } from "@/lib/utils";
 import { siteNav } from "@/utils/links";
 import type { SessionUser } from "@/utils/session";
@@ -114,6 +115,8 @@ export default function ShopNavbar({
   unreadInquiryCount = 0,
   notificationItems = [],
   currencySwitcher = null,
+  phoneHref,
+  enabledLocales,
 }: {
   user: SessionUser | null;
   isAdmin?: boolean;
@@ -123,10 +126,11 @@ export default function ShopNavbar({
     options: { code: string; label: string }[];
     value: string;
   } | null;
+  phoneHref: string;
+  enabledLocales: readonly AppLocale[];
 }) {
   const t = useTranslations("Navbar");
   const pathname = usePathname();
-  const phoneHref = t("phoneHref");
   const surface = useHeaderSurface();
 
   return (
@@ -180,7 +184,10 @@ export default function ShopNavbar({
                 value={currencySwitcher.value}
               />
             ) : null}
-            <LocaleSwitcher className={headerControlClass} />
+            <LocaleSwitcher
+              className={headerControlClass}
+              locales={enabledLocales}
+            />
             <LinksDropdown initialUser={user} isAdmin={isAdmin} />
           </div>
         </div>

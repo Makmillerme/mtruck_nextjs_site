@@ -19,7 +19,7 @@ export default async function PartnershipSection() {
       id="partners"
       aria-labelledby="partners-heading"
       data-header-surface="dark"
-      className="full-bleed section-spacing -mt-14 scroll-mt-16 bg-foreground lg:-mt-16"
+      className="full-bleed -mt-14 scroll-mt-16 bg-foreground pt-16 pb-16 md:pb-24 lg:-mt-16 lg:pt-20"
     >
       <div className="page-container grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-20">
         <div className="space-y-10">

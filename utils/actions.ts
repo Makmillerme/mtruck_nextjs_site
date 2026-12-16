@@ -83,6 +83,7 @@ import {
   mapAdminUserRow,
 } from '@/lib/admin/user-row';
 import {
+  deleteUserAdditionalPhone,
   rememberUserPhone,
   setUserPrimaryPhone,
 } from '@/lib/user-phone';
@@ -1304,8 +1305,11 @@ export const markCallbackInquiriesReadAction = async () => {
       where: { archivedAt: null, readAt: null },
       data: { readAt: new Date() },
     });
-    revalidatePath('/admin/sales/inquiries');
-    revalidatePath('/', 'layout');
+    // Defer revalidation so concurrent soft-nav is not raced/reverted (Next 16.3.1).
+    after(() => {
+      revalidatePath('/admin/sales/inquiries');
+      revalidatePath('/', 'layout');
+    });
     return { ok: true as const, message: '' };
   } catch (error) {
     return { ...(await renderError(error)), ok: false as const };
@@ -1328,8 +1332,10 @@ export const markOrderRequestReadAction = async (orderId: string) => {
       },
       data: { readAt: new Date() },
     });
-    revalidatePath('/admin/sales');
-    revalidatePath('/', 'layout');
+    after(() => {
+      revalidatePath('/admin/sales');
+      revalidatePath('/', 'layout');
+    });
     return { ok: true as const, message: '' };
   } catch (error) {
     return { ...(await renderError(error)), ok: false as const };
@@ -2298,6 +2304,60 @@ export const updateAdminUserAction = async (
     const t = await getTranslations('Admin');
     return {
       message: t('productSaved'),
+      ok: true,
+      user: mapAdminUserRow(updated),
+    };
+  } catch (error) {
+    if (error instanceof Error && error.message) {
+      return { message: error.message, ok: false };
+    }
+    return { ...(await renderError(error)), ok: false };
+  }
+};
+
+export const deleteAdminUserAdditionalPhoneAction = async (
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> => {
+  const { user: actor } = await getStaffUser();
+  try {
+    const userId = String(formData.get('userId') ?? '').trim();
+    const phone = String(formData.get('phone') ?? '').trim();
+    if (!userId || !phone) {
+      const t = await getTranslations('Actions');
+      return { message: t('error'), ok: false };
+    }
+    const actorRole = await getUserRole(actor.id);
+    const existing = await db.user.findUnique({
+      where: { id: userId },
+      select: { role: true },
+    });
+    if (!existing) {
+      const t = await getTranslations('Actions');
+      return { message: t('error'), ok: false };
+    }
+    if (
+      !isAdminRole(actorRole) &&
+      (existing.role === 'ADMIN' || existing.role === 'MANAGER')
+    ) {
+      const t = await getTranslations('Admin');
+      throw new Error(t('forbiddenEditStaff'));
+    }
+    const removed = await deleteUserAdditionalPhone(userId, phone);
+    if (!removed) {
+      const t = await getTranslations('Admin');
+      return { message: t('additionalPhoneMissing'), ok: false };
+    }
+    const updated = await db.user.findUniqueOrThrow({
+      where: { id: userId },
+      select: adminUserListSelect,
+    });
+    after(() => {
+      revalidatePath('/admin/users');
+    });
+    const t = await getTranslations('Admin');
+    return {
+      message: t('additionalPhoneRemoved'),
       ok: true,
       user: mapAdminUserRow(updated),
     };

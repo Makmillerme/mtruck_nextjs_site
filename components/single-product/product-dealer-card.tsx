@@ -1,16 +1,14 @@
 import { Button } from "@/components/ui/button";
-import { SITE_TELEGRAM_URL } from "@/lib/site-contact";
 import type { ReactNode } from "react";
 import { FaTelegram } from "react-icons/fa";
-import { LuClock, LuMapPin, LuPhone } from "react-icons/lu";
+import { LuClock, LuMapPin } from "react-icons/lu";
 
 /** Yard / dealer contact block on PDP. */
 export default function ProductDealerCard({
   title,
   address,
   hours,
-  phoneValue,
-  phoneHref,
+  telegramUrl,
   telegramLabel,
   visitHint,
   inquiryCta,
@@ -18,8 +16,7 @@ export default function ProductDealerCard({
   title: string;
   address: string;
   hours: string;
-  phoneValue: string;
-  phoneHref: string;
+  telegramUrl: string;
   telegramLabel: string;
   visitHint: string;
   inquiryCta?: ReactNode;
@@ -51,14 +48,8 @@ export default function ProductDealerCard({
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Button asChild variant="outline" size="sm">
-              <a href={phoneHref}>
-                <LuPhone className="size-4" aria-hidden />
-                {phoneValue}
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="sm">
               <a
-                href={SITE_TELEGRAM_URL}
+                href={telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >

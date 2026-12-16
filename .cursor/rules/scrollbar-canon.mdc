@@ -1,0 +1,22 @@
+---
+description: Thin scrollbar + scroll-lock header canon (all viewports)
+alwaysApply: true
+---
+
+# Scrollbar & scroll-lock canon
+
+## Thin bar (all screens)
+
+- Document: `html` styles in `app/globals.css` (thin + webkit thumb).
+- Any overflow surface: class **`app-scroll`** (same look).
+- Required on scrollable overlays: `SheetContent`, `DialogContent`, `AlertDialogContent`, `DropdownMenuContent` / `SubContent`, `CommandList`, catalog filter / lightbox panes that scroll.
+- Do not invent a second scrollbar look. Lab: dropdown canon → «Скролбар `.app-scroll`».
+
+## Scroll-lock (Sheet / Dialog / modal)
+
+When body is `[data-scroll-locked]`:
+
+1. **&lt; md** — keep Radix `margin-right`; fixed `.site-header` / `.site-header-glass` use `right: var(--removed-body-scroll-bar-size)`.
+2. **md+** — `scrollbar-gutter: stable` already reserves space → zero body margin **and** `--removed-body-scroll-bar-size: 0px` so fixed chrome does not double-shrink.
+
+Do not re-add a blanket `body[data-scroll-locked] { margin-right: 0 }` for all breakpoints — that reintroduces the mobile expand/shrink jump.

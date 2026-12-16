@@ -1,14 +1,11 @@
-import ContactForm from "@/components/contact-form";
-import { fetchSessionPrimaryPhone } from "@/lib/user-phone";
+import ContactSectionIntro from "@/components/contact-section-intro";
 import { getTranslations } from "next-intl/server";
 
 const FACT_KEYS = ["phone", "email", "address", "hours"] as const;
 
+/** Alternate contact layout with fact grid; phone from layout context. */
 export default async function ContactSection() {
-  const [t, knownPhone] = await Promise.all([
-    getTranslations("ContactSection"),
-    fetchSessionPrimaryPhone(),
-  ]);
+  const t = await getTranslations("ContactSection");
 
   return (
     <section
@@ -18,24 +15,12 @@ export default async function ContactSection() {
     >
       <div className="page-container py-16 md:py-24">
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
-              {t("eyebrow")}
-            </p>
-            <h2
-              id="contact-heading"
-              className="text-balance text-3xl font-black tracking-tight text-foreground md:text-4xl lg:text-[2.75rem] lg:leading-[1.12]"
-            >
-              {t("title")}
-            </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground lg:text-lg">
-              {knownPhone?.trim() ? t("subtitleKnownPhone") : t("subtitle")}
-            </p>
-            <div className="mt-8">
-              <ContactForm knownPhone={knownPhone} />
-            </div>
-          </div>
-
+          <ContactSectionIntro
+            eyebrow={t("eyebrow")}
+            title={t("title")}
+            subtitle={t("subtitle")}
+            subtitleKnownPhone={t("subtitleKnownPhone")}
+          />
           <ul className="grid gap-8 sm:grid-cols-2">
             {FACT_KEYS.map((key) => {
               const label = t(`${key}.label`);

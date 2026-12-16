@@ -86,7 +86,7 @@ export const LAB_SECTION_META: LabSectionMeta[] = [
     id: "contact-page",
     category: "brand",
     title: "Сторінка Контакти",
-    hint: "/contact: octilinear yard on navy + inquiry card, visit strip. Not a Services clone.",
+    hint: "/contact: signal-arc navy plate (not about hatch) + inquiry card, visit strip.",
     keywords:
       "contact contacts контакти line field atmosphere form telegram phone visit hours directions",
   },

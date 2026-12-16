@@ -16,10 +16,9 @@ export default function UiLabContactPage() {
             phoneCta="Зателефонувати"
             phoneHref="tel:+380441234567"
             phoneValue="+380 44 123 45 67"
-            telegramCta="Telegram"
             formTitle="Замовити дзвінок"
             formLede="Картка форми на navy з лініями."
-            knownPhone={null}
+            formLedeKnownPhone="Передзвонимо на номер з кабінету."
           />
         </div>
         <ContactVisit
@@ -28,7 +27,7 @@ export default function UiLabContactPage() {
           lede="Працюємо в будні, з понеділка по пʼятницю. Субота і неділя — вихідні. Огляд техніки — лише за домовленістю з менеджером."
           address={{
             label: "Адреса",
-            value: "Київ, Україна",
+            value: "Луцьк",
           }}
           hours={{
             label: "Графік",
@@ -43,8 +42,8 @@ export default function UiLabContactPage() {
         />
       </div>
       <p className="text-sm text-muted-foreground">
-        Композиція: navy октилінійне поле (форма + tel/Telegram) → графік без публічної адреси майданчика.
-        Без OSM і без перспективи.
+        Композиція: ContactLineField (сигнальні дуги, не hatch з about) + LineFrame → форма → visit.
+        Phone з layout context (без повторного session/DB). First-fold -mt-14.
       </p>
     </div>
   );

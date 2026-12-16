@@ -2,7 +2,7 @@ import CatalogBlock from "@/components/catalog/CatalogBlock";
 import Hero from "@/components/home/Hero";
 import CallbackCtaSection from "@/components/callback-cta-section";
 import CustomOrderSection from "@/components/custom-order-section";
-import SalesCasesSection from "@/components/sales-cases-section";
+import HaulDirectionsSection from "@/components/haul-directions-section";
 import ServicesSection from "@/components/services-section";
 import { LoadingCatalogGridCards } from "@/components/global/loading-skeletons";
 import { Suspense } from "react";
@@ -25,8 +25,8 @@ function HomePage() {
         <CatalogBlock />
       </Suspense>
       <ServicesSection />
+      <HaulDirectionsSection />
       <CustomOrderSection />
-      <SalesCasesSection />
       <CallbackCtaSection />
     </div>
   );

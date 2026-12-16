@@ -21,8 +21,8 @@ export default function ServicesHero({
     >
       <div className="page-container py-16 md:py-24">
         <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col justify-end lg:col-span-5">
-            <LineRail>
+          <div className="min-h-0 lg:col-span-5">
+            <LineRail align="center">
               <SectionIntro
                 id="services-page-heading"
                 titleAs="h2"

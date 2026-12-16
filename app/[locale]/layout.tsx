@@ -3,11 +3,14 @@ import Footer from "@/components/layout/footer";
 import SiteChrome from "@/components/layout/site-chrome";
 import Navbar from "@/components/navbar/Navbar";
 import Providers from "../providers";
+import { getSiteSettings } from "@/lib/site/settings";
+import type { AppLocale } from "@/lib/site/types";
 import { fetchSessionPrimaryPhone } from "@/lib/user-phone";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { hasLocale } from "next-intl";
-import { notFound } from "next/navigation";
+import { headers } from "next/headers";
+import { notFound, redirect } from "next/navigation";
 import { routing } from "@/i18n/routing";
 
 export function generateStaticParams() {
@@ -57,10 +60,25 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const [messages, userPhone] = await Promise.all([
+
+  const [messages, userPhone, site] = await Promise.all([
     getMessages(),
     fetchSessionPrimaryPhone(),
+    getSiteSettings(),
   ]);
+
+  if (!site.enabledLocales.includes(locale as AppLocale)) {
+    const headerStore = await headers();
+    const barePath = headerStore.get("x-mtruck-pathname") || "/";
+    const targetLocale = site.defaultLocale;
+    const target =
+      targetLocale === routing.defaultLocale
+        ? barePath
+        : barePath === "/"
+          ? `/${targetLocale}`
+          : `/${targetLocale}${barePath}`;
+    redirect(target);
+  }
 
   return (
     <NextIntlClientProvider messages={messages}>

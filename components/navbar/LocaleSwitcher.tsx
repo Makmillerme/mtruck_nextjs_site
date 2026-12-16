@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import type { AppLocale } from "@/lib/site/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +15,7 @@ import {
 import { useCallback, useTransition } from "react";
 import { LuCheck, LuChevronDown, LuLoader } from "react-icons/lu";
 
-const localeCodes: Record<(typeof routing.locales)[number], string> = {
+const localeCodes: Record<AppLocale, string> = {
   uk: "UA",
   en: "EN",
   de: "DE",
@@ -22,14 +23,19 @@ const localeCodes: Record<(typeof routing.locales)[number], string> = {
 
 export default function LocaleSwitcher({
   className,
+  locales = routing.locales,
 }: {
   className?: string;
+  locales?: readonly AppLocale[];
 }) {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
   const t = useTranslations("LocaleSwitcher");
   const [isPending, startTransition] = useTransition();
+
+  const availableLocales =
+    locales.length > 0 ? locales : (routing.locales as readonly AppLocale[]);
 
   const currentQuery = useCallback(() => {
     if (typeof window === "undefined") return {};
@@ -38,18 +44,22 @@ export default function LocaleSwitcher({
 
   function prefetchOtherLocales() {
     const query = currentQuery();
-    for (const item of routing.locales) {
+    for (const item of availableLocales) {
       if (item === locale) continue;
       router.prefetch({ pathname, query }, { locale: item });
     }
   }
 
-  function switchLocale(next: (typeof routing.locales)[number]) {
+  function switchLocale(next: AppLocale) {
     if (next === locale) return;
     const query = currentQuery();
     startTransition(() => {
       router.replace({ pathname, query }, { locale: next, scroll: false });
     });
+  }
+
+  if (availableLocales.length <= 1) {
+    return null;
   }
 
   return (
@@ -73,7 +83,7 @@ export default function LocaleSwitcher({
           {isPending ? (
             <LuLoader className="size-4 animate-spin" aria-hidden />
           ) : (
-            localeCodes[locale as (typeof routing.locales)[number]]
+            localeCodes[locale as AppLocale] ?? locale.toUpperCase()
           )}
           <LuChevronDown className="hidden size-4 lg:block" aria-hidden />
         </Button>
@@ -82,7 +92,7 @@ export default function LocaleSwitcher({
         align="end"
         className="min-w-28 border-[#E2E8F0] bg-white text-[#0F172A]"
       >
-        {routing.locales.map((item) => {
+        {availableLocales.map((item) => {
           const active = locale === item;
           return (
             <DropdownMenuItem

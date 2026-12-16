@@ -2,7 +2,7 @@
 
 Marketing homepage layout/IA is **done**. User signed off design vs UI Lab. Do not reopen for styling, chessboard, finder chrome, or section copy unless asked.
 
-**Bands (live):** `#hero` navy → `#catalog` pastel → `#services` white → `#custom-order` navy → `#sales-cases` white → `#contact` pastel → footer navy. Chessboard titles: `mem:section-intro-chessboard-2026-09`.
+**Bands (live):** `#hero` navy → `#catalog` pastel → `#services` white → `#haul-directions` white → `#custom-order` navy → `#contact` pastel → footer navy. Chessboard: `mem:section-intro-chessboard-2026-09`. Haul: `mem:haul-directions-section-2026-12-15`.
 
 **Not homepage work (next pages / data):**
 - Featured cards still furniture seed (Homestead / Luxora / Modenza). VehicleCard chrome is canon; names/photos are catalog+seed.

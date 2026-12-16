@@ -10,6 +10,7 @@ import {
 } from "react";
 import ContactForm from "@/components/contact-form";
 import { Button, type ButtonProps } from "@/components/ui/button";
+import { isUsableStoredPhone } from "@/lib/phone-ua";
 import {
   Dialog,
   DialogContent,
@@ -33,6 +34,7 @@ type CtaInquiryApi = {
 };
 
 const CtaInquiryContext = createContext<CtaInquiryApi | null>(null);
+const KnownPhoneContext = createContext<string | null>(null);
 
 export function useCtaInquiry() {
   const api = useContext(CtaInquiryContext);
@@ -40,6 +42,11 @@ export function useCtaInquiry() {
     throw new Error("useCtaInquiry must be used within CtaInquiryProvider");
   }
   return api;
+}
+
+/** Primary phone from layout session — already loaded; no extra RSC fetch. */
+export function useKnownPhone() {
+  return useContext(KnownPhoneContext);
 }
 
 function CtaInquiryDialog({
@@ -54,7 +61,7 @@ function CtaInquiryDialog({
   knownPhone?: string | null;
 }) {
   const t = useTranslations("ContactSection");
-  const hasKnownPhone = Boolean(knownPhone?.trim());
+  const hasKnownPhone = Boolean(knownPhone && isUsableStoredPhone(knownPhone));
   const productHint =
     context?.productName || context?.productCode
       ? [context.productName, context.productCode]
@@ -115,19 +122,23 @@ export function CtaInquiryProvider({
     [openInquiry, closeInquiry]
   );
 
+  const phone = userPhone?.trim() || null;
+
   return (
-    <CtaInquiryContext.Provider value={api}>
-      {children}
-      <CtaInquiryDialog
-        open={open}
-        context={context}
-        knownPhone={userPhone}
-        onOpenChange={(next) => {
-          setOpen(next);
-          if (!next) setContext(null);
-        }}
-      />
-    </CtaInquiryContext.Provider>
+    <KnownPhoneContext.Provider value={phone}>
+      <CtaInquiryContext.Provider value={api}>
+        {children}
+        <CtaInquiryDialog
+          open={open}
+          context={context}
+          knownPhone={phone}
+          onOpenChange={(next) => {
+            setOpen(next);
+            if (!next) setContext(null);
+          }}
+        />
+      </CtaInquiryContext.Provider>
+    </KnownPhoneContext.Provider>
   );
 }
 

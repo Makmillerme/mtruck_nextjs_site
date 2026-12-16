@@ -1,5 +1,6 @@
 import { CtaInquiryTrigger } from "@/components/cta/cta-inquiry";
 import SectionIntro from "@/components/section-intro";
+import { Separator } from "@/components/ui/separator";
 import { getTranslations } from "next-intl/server";
 import type { IconType } from "react-icons";
 import {
@@ -35,11 +36,13 @@ export default async function CustomOrderSection() {
           eyebrow={t("eyebrow")}
           title={t("title")}
           lede={t("subtitle")}
-          align="start"
+          align="end"
           tone="dark"
         />
 
-        <ol className="mt-16 flex flex-col divide-y divide-background/10 lg:mt-20 lg:flex-row lg:divide-x lg:divide-y-0">
+        <Separator className="my-12 bg-background/15 lg:my-16" />
+
+        <ol className="flex flex-col divide-y divide-background/10 lg:flex-row lg:divide-x lg:divide-y-0">
           {STEPS.map(({ key, icon: Icon }, index) => (
             <li
               key={key}

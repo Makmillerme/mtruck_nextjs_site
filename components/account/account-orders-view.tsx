@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+} from "react";
 import { useTranslations } from "next-intl";
 import AccountEmptyState from "@/components/account/AccountEmptyState";
 import AccountOrderLine from "@/components/account/account-order-line";
@@ -10,10 +16,11 @@ import { useCtaInquiry } from "@/components/cta/cta-inquiry";
 import { SubmitButton } from "@/components/form/Buttons";
 import { ConfirmDeleteCallbackIcon } from "@/components/form/ConfirmDelete";
 import FormContainer from "@/components/form/FormContainer";
+import PhoneInput from "@/components/form/phone-input";
 import { useOptimisticListRemove } from "@/lib/admin/optimistic-list";
 import { useRouter } from "@/i18n/navigation";
+import { isCompleteUaPhone, isUsableStoredPhone } from "@/lib/phone-ua";
 import { notify } from "@/lib/ui/notify";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Dialog,
@@ -73,11 +80,16 @@ function orderTitle(order: AccountOrderRow, customRequestLabel: string) {
 function OrderRequestFields({
   note,
   noteRequired = false,
+  value,
+  onValueChange,
 }: {
   note?: string | null;
   noteRequired?: boolean;
+  value?: string;
+  onValueChange?: (value: string) => void;
 }) {
   const t = useTranslations("AccountCabinet");
+  const controlled = typeof value === "string" && typeof onValueChange === "function";
 
   return (
     <div className="grid gap-2">
@@ -88,7 +100,13 @@ function OrderRequestFields({
         rows={5}
         required={noteRequired}
         minLength={noteRequired ? 10 : undefined}
-        defaultValue={note ?? ""}
+        {...(controlled
+          ? {
+              value,
+              onChange: (event: ChangeEvent<HTMLTextAreaElement>) =>
+                onValueChange(event.target.value),
+            }
+          : { defaultValue: note ?? "" })}
         placeholder={t("orderNotePlaceholder")}
         className="leading-loose"
       />
@@ -119,7 +137,12 @@ export default function AccountOrdersView({
     useOptimisticListRemove(items);
   const [search, setSearch] = useState("");
   const [requestOpen, setRequestOpen] = useState(createOpen);
-  const needsPhone = !userPhone?.trim();
+  const needsPhone = !isUsableStoredPhone(userPhone ?? "");
+  const [requestPhone, setRequestPhone] = useState("");
+  const [requestNote, setRequestNote] = useState("");
+  const canSubmitRequest =
+    requestNote.trim().length >= 10 &&
+    (!needsPhone || isCompleteUaPhone(requestPhone));
   const [selectedIds, setSelectedIds] = useState<Set<string>>(
     () => new Set(items.filter(isOpenOrder).map((order) => order.id))
   );
@@ -417,7 +440,16 @@ export default function AccountOrdersView({
         </div>
       )}
 
-      <Dialog open={requestOpen} onOpenChange={setRequestOpenState}>
+      <Dialog
+        open={requestOpen}
+        onOpenChange={(open) => {
+          if (open) {
+            setRequestPhone("");
+            setRequestNote("");
+          }
+          setRequestOpenState(open);
+        }}
+      >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>{t("createOrderSheetTitle")}</DialogTitle>
@@ -432,26 +464,29 @@ export default function AccountOrdersView({
             {needsPhone ? (
               <div className="grid gap-2">
                 <Label htmlFor="request-phone">{t("phoneLabel")}</Label>
-                <Input
+                <PhoneInput
                   id="request-phone"
                   name="phone"
-                  type="tel"
                   required
-                  autoComplete="tel"
-                  inputMode="tel"
                   placeholder={t("requestPhonePlaceholder")}
-                  className="font-mono"
+                  value={requestPhone}
+                  onValueChange={setRequestPhone}
                 />
                 <p className="text-xs text-muted-foreground">
                   {t("requestPhoneHint")}
                 </p>
               </div>
             ) : null}
-            <OrderRequestFields noteRequired />
+            <OrderRequestFields
+              noteRequired
+              value={requestNote}
+              onValueChange={setRequestNote}
+            />
             <DialogFooter>
               <SubmitButton
                 text={t("submitCreateOrder")}
-                className="w-full sm:w-auto"
+                disabled={!canSubmitRequest}
+                className="w-full sm:w-auto disabled:pointer-events-none disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground disabled:hover:bg-muted"
               />
             </DialogFooter>
           </FormContainer>

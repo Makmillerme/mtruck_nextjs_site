@@ -15,14 +15,20 @@ import { Link } from "@/i18n/navigation";
 import EmptyList from "@/components/global/EmptyList";
 import { CatalogMenuSelect } from "@/components/admin/catalog/catalog-fields";
 import { SubmitButton } from "@/components/form/Buttons";
-import { ConfirmDeleteCallbackIcon } from "@/components/form/ConfirmDelete";
+import {
+  ConfirmDeleteCallbackIcon,
+} from "@/components/form/ConfirmDelete";
 import { useOptimisticListRemove } from "@/lib/admin/optimistic-list";
+import { notify } from "@/lib/ui/notify";
 import type { AdminUserRowDTO } from "@/lib/admin/user-row";
 import SheetFormActions from "@/components/admin/sheet-form-actions";
 import { syncAdminSheetUrl } from "@/lib/admin/sheet-url";
 import FormContainer from "@/components/form/FormContainer";
 import FormInput from "@/components/form/FormInput";
+import PhoneInput from "@/components/form/phone-input";
+import { formatUaPhoneDisplay } from "@/lib/phone-ua";
 import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -43,6 +49,7 @@ import {
 import {
   archiveAdminUserAction,
   createAdminUserAction,
+  deleteAdminUserAdditionalPhoneAction,
   updateAdminUserAction,
 } from "@/utils/actions";
 import type { ActionState, actionFunction } from "@/utils/types";
@@ -91,16 +98,60 @@ function ArchiveUser({
   );
 }
 
+function AdminPhoneField({
+  label,
+  defaultValue = "",
+}: {
+  label: string;
+  defaultValue?: string;
+}) {
+  const [value, setValue] = useState(() =>
+    defaultValue.trim() ? formatUaPhoneDisplay(defaultValue) : ""
+  );
+
+  return (
+    <div className="mb-2">
+      <Label htmlFor="phone">{label}</Label>
+      <PhoneInput
+        id="phone"
+        name="phone"
+        value={value}
+        onValueChange={setValue}
+      />
+    </div>
+  );
+}
+
 function UserFormFields({
   user,
   includePassword = false,
   canManageRoles = false,
+  onUserPatched,
 }: {
   user?: AdminUserRow;
   includePassword?: boolean;
   canManageRoles?: boolean;
+  /** Soft-patch list after deleting an additional phone (keep sheet open). */
+  onUserPatched?: (user: AdminUserRow) => void;
 }) {
   const t = useTranslations("Admin");
+  const tCommon = useTranslations("Common");
+
+  async function removeAdditionalPhone(phone: string) {
+    if (!user) return;
+    const formData = new FormData();
+    formData.set("userId", user.id);
+    formData.set("phone", phone);
+    const result = await deleteAdminUserAdditionalPhoneAction(
+      { message: "" },
+      formData
+    );
+    notify.fromAction(result);
+    if (result.ok && result.user) {
+      onUserPatched?.(result.user);
+    }
+  }
+
   return (
     <div className="grid gap-4">
       <FormInput
@@ -115,12 +166,9 @@ function UserFormFields({
         label={t("email")}
         defaultValue={user?.email ?? ""}
       />
-      <FormInput
-        type="tel"
-        name="phone"
+      <AdminPhoneField
         label={t("phone")}
         defaultValue={user?.phone ?? ""}
-        required={false}
       />
       {user && user.additionalPhones.length > 0 ? (
         <div className="grid gap-2">
@@ -129,9 +177,19 @@ function UserFormFields({
             {user.additionalPhones.map((extraPhone) => (
               <li
                 key={extraPhone}
-                className="text-sm tabular-nums text-foreground"
+                className="flex items-center justify-between gap-2 text-sm tabular-nums text-foreground"
               >
-                {extraPhone}
+                <span className="min-w-0 truncate">{extraPhone}</span>
+                <ConfirmDeleteCallbackIcon
+                  title={t("additionalPhoneRemoveTitle")}
+                  description={t("additionalPhoneRemoveDescription", {
+                    phone: extraPhone,
+                  })}
+                  confirmLabel={tCommon("confirmDelete")}
+                  className="size-8 shrink-0 cursor-pointer text-muted-foreground hover:text-destructive"
+                  iconClassName="size-3.5"
+                  onConfirm={() => removeAdditionalPhone(extraPhone)}
+                />
               </li>
             ))}
           </ul>
@@ -241,9 +299,7 @@ export default function AdminUsersView({
     return found;
   }, [listItems, sheetEditId, editFallback, canManageRoles]);
 
-  function onUserSaved(state: ActionState) {
-    if (!state.user) return;
-    const saved = state.user;
+  function patchUserInList(saved: AdminUserRow) {
     setListItems((prev) => {
       const index = prev.findIndex((item) => item.id === saved.id);
       if (index >= 0) {
@@ -253,6 +309,11 @@ export default function AdminUsersView({
       }
       return [saved, ...prev];
     });
+  }
+
+  function onUserSaved(state: ActionState) {
+    if (!state.user) return;
+    patchUserInList(state.user);
     setSheetSavePending(false);
     setSheetCreateOpen(false);
     setSheetEditId(undefined);
@@ -579,6 +640,7 @@ export default function AdminUsersView({
                     <UserFormFields
                       user={editUser}
                       canManageRoles={canManageRoles}
+                      onUserPatched={patchUserInList}
                     />
                     <SheetFormActions
                       saveLabel={t("submitUpdate")}

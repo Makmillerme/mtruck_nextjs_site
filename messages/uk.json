@@ -167,25 +167,25 @@
     },
     "cta": "Залишити заявку"
   },
-  "SalesCases": {
-    "eyebrow": "Продажі",
-    "title": "Останні відвантаження",
-    "subtitle": "З Європи — уже в парках по Україні.",
-    "cases": {
-      "lviv": {
-        "model": "Scania R450 · 2019",
-        "route": "NL → UA",
-        "buyer": "Перевізник, Львів"
+  "HaulDirections": {
+    "eyebrow": "Напрямки",
+    "title": "Що ми возимо",
+    "subtitle": "Вантажні авто, причепи й спецтехніка з Європи — і те, чого ще немає на вітрині.",
+    "directions": {
+      "cargo": {
+        "kicker": "Категорія",
+        "title": "Вантажні авто",
+        "lede": "Тягачі, бортові, фургони й інші вантажні — підберемо під маршрут."
       },
-      "kyiv": {
-        "model": "DAF XF 480 · 2021",
-        "route": "DE → UA",
-        "buyer": "Автопарк, Київ"
+      "trailers": {
+        "kicker": "Категорія",
+        "title": "Причепи",
+        "lede": "Тенти, рефрижератори, платформи — комплектація під ваш вантаж."
       },
-      "odesa": {
-        "model": "MAN TGX 18.500 · 2020",
-        "route": "PL → UA",
-        "buyer": "Будівельна компанія, Одеса"
+      "special": {
+        "kicker": "Категорія",
+        "title": "Спецтехніка",
+        "lede": "Самоскиди, крани, надбудови — те, чого часто немає в наявності."
       }
     }
   },
@@ -359,9 +359,10 @@
     "title": "Замовити дзвінок",
     "subtitle": "Залиште номер — менеджер передзвонить у робочий час і допоможе підібрати техніку.",
     "subtitleKnownPhone": "Менеджер передзвонить у робочий час на номер з вашого кабінету і допоможе підібрати техніку.",
-    "phonePlaceholder": "+380 XX XXX XX XX",
+    "phonePlaceholder": "+38 (0XX) XXX XX XX",
     "messageLabel": "Повідомлення",
     "messagePlaceholder": "Опишіть запит (необовʼязково)…",
+    "messagePlaceholderRequired": "Опишіть запит…",
     "submit": "Відправити",
     "privacy": "Натискаючи кнопку, ви погоджуєтесь з <privacy>Політикою конфіденційності</privacy>.",
     "infoTitle": "Контактна інформація",
@@ -378,7 +379,7 @@
     },
     "address": {
       "label": "Адреса",
-      "value": "Київ, Україна"
+      "value": "Луцьк"
     },
     "hours": {
       "label": "Графік роботи",
@@ -423,7 +424,7 @@
       "value": "info@m-truck.ua",
       "href": "mailto:info@m-truck.ua"
     },
-    "address": "Київ, Україна",
+    "address": "Луцьк",
     "hours": "Пн–Пт: 9:00–18:00",
     "telegramCta": "Telegram",
     "copyright": "© {year} M-TRUCK. Всі права захищені.",
@@ -708,7 +709,7 @@
     "clientCodeCopyFailed": "Не вдалося скопіювати номер",
     "phoneLabel": "Телефон",
     "phoneHint": "Додатковий ідентифікатор. Можна додати або змінити в будь-який час.",
-    "requestPhonePlaceholder": "+380 XX XXX XX XX",
+    "requestPhonePlaceholder": "+38 (0XX) XXX XX XX",
     "requestPhoneHint": "У профілі ще немає телефону — вкажіть його, щоб менеджер міг звʼязатися."
   },
   "Favorites": {
@@ -766,6 +767,7 @@
     "notificationsInquiry": "Заявка на дзвінок",
     "notificationsVehicleRequest": "Запит на товар",
     "catalog": "CMS",
+    "cmsGeneral": "Загальне",
     "cmsDataModel": "Модель даних",
     "cmsUiEditor": "UI редактор",
     "cmsUiEditorStub": "Тут згодом: налаштування фільтра, превʼю й картки товару, положення блоків. Поки що заглушка.",
@@ -793,6 +795,10 @@
     "userName": "Імʼя",
     "phone": "Телефон",
     "additionalPhones": "Додаткові номери телефонів",
+    "additionalPhoneRemoveTitle": "Видалити номер?",
+    "additionalPhoneRemoveDescription": "Номер {phone} буде видалено з додаткових. Цю дію не можна скасувати.",
+    "additionalPhoneRemoved": "Додатковий номер видалено",
+    "additionalPhoneMissing": "Цей номер уже відсутній",
     "role": "Роль",
     "roleUser": "Клієнт",
     "roleManager": "Менеджер",
@@ -998,6 +1004,33 @@
     "leafFolderOnly": "Layout можна зберігати лише на кінцевій категорії товару.",
     "noFolderEmptyTree": "Немає папок у каталозі. Створіть папку в моделі даних.",
     "previewDemoName": "Приклад техніки"
+  },
+  "SiteSettingsAdmin": {
+    "title": "Загальне",
+    "sectionRegion": "Регіон",
+    "regionCode": "Код регіону",
+    "regionCodeHint": "Наприклад UA — країна/ринок сайту.",
+    "sectionLanguages": "Мови",
+    "enabledLocales": "Увімкнені мови",
+    "enabledLocalesHint": "Вимкнені мови ховаються в перемикачі; прямий URL редіректить на мову за замовчуванням.",
+    "defaultLocale": "Мова за замовчуванням",
+    "sectionContacts": "Контакти",
+    "phoneDisplay": "Телефон",
+    "email": "Email",
+    "address": "Адреса",
+    "hours": "Графік роботи",
+    "telegramUrl": "Telegram URL",
+    "sectionCompany": "Компанія",
+    "companyName": "Назва",
+    "companyLegalName": "Юридична назва",
+    "companyTaxId": "ЄДРПОУ / податковий код",
+    "save": "Зберегти",
+    "saving": "Збереження…",
+    "toastSaved": "Налаштування збережено",
+    "errorVALIDATION": "Перевірте поля форми",
+    "errorDEFAULT_LOCALE": "Мова за замовчуванням має бути серед увімкнених",
+    "errorLOCALES_REQUIRED": "Увімкніть хоча б одну мову",
+    "errorSAVE_FAILED": "Не вдалося зберегти"
   },
   "FinanceAdmin": {
     "title": "Фінанси",
@@ -1470,7 +1503,7 @@
     },
     "address": {
       "label": "Адреса",
-      "value": "Київ, Україна"
+      "value": "Луцьк"
     },
     "hours": {
       "label": "Графік роботи",

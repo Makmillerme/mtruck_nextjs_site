@@ -34,7 +34,9 @@ function isCmsSection(pathname: string) {
     pathname === "/admin/ui" ||
     pathname.startsWith("/admin/ui/") ||
     pathname === "/admin/finance" ||
-    pathname.startsWith("/admin/finance/")
+    pathname.startsWith("/admin/finance/") ||
+    pathname === "/admin/general" ||
+    pathname.startsWith("/admin/general/")
   );
 }
 
@@ -54,6 +56,12 @@ function isCmsFinance(pathname: string) {
   );
 }
 
+function isCmsGeneral(pathname: string) {
+  return (
+    pathname === "/admin/general" || pathname.startsWith("/admin/general/")
+  );
+}
+
 function isSalesSection(pathname: string) {
   return pathname === "/admin/sales" || pathname.startsWith("/admin/sales/");
 }
@@ -70,6 +78,7 @@ function isSalesInquiries(pathname: string) {
 }
 
 const CMS_NAV_CHILDREN = [
+  { href: "/admin/general", labelKey: "cmsGeneral" as const },
   { href: "/admin/catalog", labelKey: "cmsDataModel" as const },
   { href: "/admin/ui", labelKey: "cmsUiEditor" as const },
   { href: "/admin/finance", labelKey: "finance" as const },
@@ -228,7 +237,9 @@ function Sidebar({
                             ? isCmsUiEditor(pathname)
                             : child.href === "/admin/finance"
                               ? isCmsFinance(pathname)
-                              : isCmsDataModel(pathname);
+                              : child.href === "/admin/general"
+                                ? isCmsGeneral(pathname)
+                                : isCmsDataModel(pathname);
                         return (
                           <Button
                             key={child.href}

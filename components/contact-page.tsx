@@ -1,17 +1,12 @@
 import ContactStage from "@/components/contact/contact-stage";
 import ContactVisit from "@/components/contact/contact-visit";
-import { fetchSessionPrimaryPhone } from "@/lib/user-phone";
+import { getSiteSettings } from "@/lib/site/settings";
 import { getTranslations } from "next-intl/server";
 
+/** Static RSC — known phone comes from layout → Providers (no second session/DB round-trip). */
 export default async function ContactPageContent() {
-  const [t, knownPhone] = await Promise.all([
-    getTranslations("ContactPage"),
-    fetchSessionPrimaryPhone(),
-  ]);
-
-  const formLede = knownPhone?.trim()
-    ? t("formLedeKnownPhone")
-    : t("formLede");
+  const t = await getTranslations("ContactPage");
+  const site = await getSiteSettings();
 
   return (
     <>
@@ -20,12 +15,11 @@ export default async function ContactPageContent() {
         title={t("title")}
         lede={t("subtitle")}
         phoneCta={t("phoneCta")}
-        phoneHref={t("phone.href")}
-        phoneValue={t("phone.value")}
-        telegramCta={t("telegramCta")}
+        phoneHref={site.phoneHref}
+        phoneValue={site.phoneDisplay}
         formTitle={t("formTitle")}
-        formLede={formLede}
-        knownPhone={knownPhone}
+        formLede={t("formLede")}
+        formLedeKnownPhone={t("formLedeKnownPhone")}
       />
       <ContactVisit
         eyebrow={t("visitEyebrow")}
@@ -33,16 +27,16 @@ export default async function ContactPageContent() {
         lede={t("visitLede")}
         address={{
           label: t("address.label"),
-          value: t("address.value"),
+          value: site.address,
         }}
         hours={{
           label: t("hours.label"),
-          value: t("hours.value"),
+          value: site.hours,
         }}
         email={{
           label: t("email.label"),
-          value: t("email.value"),
-          href: t("email.href"),
+          value: site.email,
+          href: site.emailHref,
         }}
       />
     </>

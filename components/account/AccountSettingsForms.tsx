@@ -1,11 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import FormContainer from "@/components/form/FormContainer";
 import FormInput from "@/components/form/FormInput";
 import ImageInput from "@/components/form/ImageInput";
+import PhoneInput from "@/components/form/phone-input";
 import { SubmitButton } from "@/components/form/Buttons";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  formatUaPhoneDisplay,
+  isCompleteUaPhone,
+  isEmptyUaPhoneInput,
+} from "@/lib/phone-ua";
 import {
   Card,
   CardContent,
@@ -48,6 +56,19 @@ export default function AccountSettingsForms({
   canChangePassword: boolean;
 }) {
   const t = useTranslations("AccountCabinet");
+  const [profileName, setProfileName] = useState(name);
+  const [profilePhone, setProfilePhone] = useState(() =>
+    phone?.trim() ? formatUaPhoneDisplay(phone) : ""
+  );
+  const canSaveProfile = useMemo(() => {
+    const nameOk = profileName.trim().length >= 2;
+    const phoneOk =
+      isEmptyUaPhoneInput(profilePhone) || isCompleteUaPhone(profilePhone);
+    return nameOk && phoneOk;
+  }, [profileName, profilePhone]);
+  const phoneForSubmit = isEmptyUaPhoneInput(profilePhone)
+    ? ""
+    : profilePhone;
   const router = useRouter();
   const [avatarOpen, setAvatarOpen] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
@@ -179,22 +200,36 @@ export default function AccountSettingsForms({
         <CardContent>
           <FormContainer action={updateAccountProfileAction}>
             <div className="grid gap-4 sm:grid-cols-2">
-              <FormInput
-                name="name"
-                type="text"
-                label={t("nameLabel")}
-                defaultValue={name}
-              />
-              <FormInput
-                name="phone"
-                type="tel"
-                label={t("phoneLabel")}
-                defaultValue={phone ?? ""}
-                required={false}
-              />
+              <div className="mb-2">
+                <Label htmlFor="name" className="capitalize">
+                  {t("nameLabel")}
+                </Label>
+                <Input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  value={profileName}
+                  onChange={(event) => setProfileName(event.target.value)}
+                />
+              </div>
+              <div className="mb-2">
+                <Label htmlFor="phone">{t("phoneLabel")}</Label>
+                <PhoneInput
+                  id="phone"
+                  value={profilePhone}
+                  onValueChange={setProfilePhone}
+                />
+                <input type="hidden" name="phone" value={phoneForSubmit} />
+              </div>
             </div>
             <div className="mt-4 flex justify-end">
-              <SubmitButton text={t("save")} />
+              <SubmitButton
+                text={t("save")}
+                disabled={!canSaveProfile}
+                className="disabled:pointer-events-none disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground disabled:hover:bg-muted"
+              />
             </div>
           </FormContainer>
         </CardContent>

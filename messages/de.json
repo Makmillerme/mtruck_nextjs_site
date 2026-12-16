@@ -167,25 +167,25 @@
     },
     "cta": "Anfrage stellen"
   },
-  "SalesCases": {
-    "eyebrow": "Lieferungen",
-    "title": "Letzte Lieferungen",
-    "subtitle": "Aus Europa — bereits in ukrainischen Fuhrparks.",
-    "cases": {
-      "lviv": {
-        "model": "Scania R450 · 2019",
-        "route": "NL → UA",
-        "buyer": "Spediteur, Lwiw"
+  "HaulDirections": {
+    "eyebrow": "Richtungen",
+    "title": "Was wir bringen",
+    "subtitle": "Lkw, Anhänger und Spezialtechnik aus Europa — auch das, was noch nicht auf dem Hof steht.",
+    "directions": {
+      "cargo": {
+        "kicker": "Kategorie",
+        "title": "Lkw",
+        "lede": "Zugmaschinen, Pritschen, Kastenwagen und andere Nutzfahrzeuge — passend zur Route."
       },
-      "kyiv": {
-        "model": "DAF XF 480 · 2021",
-        "route": "DE → UA",
-        "buyer": "Fuhrpark, Kiew"
+      "trailers": {
+        "kicker": "Kategorie",
+        "title": "Anhänger",
+        "lede": "Planen, Kühlauflieger, Plattformen — nach Ihrer Ladung."
       },
-      "odesa": {
-        "model": "MAN TGX 18.500 · 2020",
-        "route": "PL → UA",
-        "buyer": "Bauunternehmen, Odessa"
+      "special": {
+        "kicker": "Kategorie",
+        "title": "Spezialtechnik",
+        "lede": "Kipper, Kräne, Aufbauten — oft auf Anfrage, nicht ab Lager."
       }
     }
   },
@@ -359,9 +359,10 @@
     "title": "Rückruf anfordern",
     "subtitle": "Hinterlassen Sie Ihre Nummer — ein Manager ruft während der Geschäftszeiten zurück und hilft bei der Auswahl.",
     "subtitleKnownPhone": "Ein Manager ruft Sie während der Geschäftszeiten unter der Nummer aus Ihrem Konto an und hilft bei der Auswahl.",
-    "phonePlaceholder": "+380 XX XXX XX XX",
+    "phonePlaceholder": "+38 (0XX) XXX XX XX",
     "messageLabel": "Nachricht",
     "messagePlaceholder": "Beschreiben Sie Ihre Anfrage (optional)…",
+    "messagePlaceholderRequired": "Beschreiben Sie Ihre Anfrage…",
     "submit": "Senden",
     "privacy": "Mit dem Klick stimmen Sie der <privacy>Datenschutzerklärung</privacy> zu.",
     "infoTitle": "Kontaktinformationen",
@@ -378,7 +379,7 @@
     },
     "address": {
       "label": "Adresse",
-      "value": "Kiew, Ukraine"
+      "value": "Luzk"
     },
     "hours": {
       "label": "Öffnungszeiten",
@@ -423,7 +424,7 @@
       "value": "info@m-truck.ua",
       "href": "mailto:info@m-truck.ua"
     },
-    "address": "Kiew, Ukraine",
+    "address": "Luzk",
     "hours": "Mo–Fr: 9:00–18:00",
     "telegramCta": "Telegram",
     "copyright": "© {year} M-TRUCK. Alle Rechte vorbehalten.",
@@ -708,7 +709,7 @@
     "clientCodeCopyFailed": "Kundennummer konnte nicht kopiert werden",
     "phoneLabel": "Telefon",
     "phoneHint": "Zusätzlicher Identifikator. Sie können ihn jederzeit ändern.",
-    "requestPhonePlaceholder": "+380 XX XXX XX XX",
+    "requestPhonePlaceholder": "+38 (0XX) XXX XX XX",
     "requestPhoneHint": "In Ihrem Profil fehlt noch eine Telefonnummer — bitte angeben, damit wir Sie erreichen können."
   },
   "Favorites": {
@@ -766,6 +767,7 @@
     "notificationsInquiry": "Rückrufanfrage",
     "notificationsVehicleRequest": "Produktanfrage",
     "catalog": "CMS",
+    "cmsGeneral": "Allgemein",
     "cmsDataModel": "Datenmodell",
     "cmsUiEditor": "UI-Editor",
     "cmsUiEditorStub": "Demnächst: Filter, Kartenvorschau und Produktkarten-Layout. Vorerst Platzhalter.",
@@ -793,6 +795,10 @@
     "userName": "Name",
     "phone": "Telefon",
     "additionalPhones": "Zusätzliche Telefonnummern",
+    "additionalPhoneRemoveTitle": "Telefonnummer entfernen?",
+    "additionalPhoneRemoveDescription": "{phone} wird aus den zusätzlichen Nummern entfernt. Dies kann nicht rückgängig gemacht werden.",
+    "additionalPhoneRemoved": "Zusätzliche Nummer entfernt",
+    "additionalPhoneMissing": "Diese Nummer ist bereits entfernt",
     "role": "Rolle",
     "roleUser": "Kunde",
     "roleManager": "Manager",
@@ -998,6 +1004,33 @@
     "leafFolderOnly": "Layout kann nur auf einer Endkategorie des Produkts gespeichert werden.",
     "noFolderEmptyTree": "Keine Ordner im Katalog. Legen Sie einen Ordner im Datenmodell an.",
     "previewDemoName": "Beispiel-Fahrzeug"
+  },
+  "SiteSettingsAdmin": {
+    "title": "Allgemein",
+    "sectionRegion": "Region",
+    "regionCode": "Regionscode",
+    "regionCodeHint": "z. B. UA — Land/Markt der Website.",
+    "sectionLanguages": "Sprachen",
+    "enabledLocales": "Aktivierte Sprachen",
+    "enabledLocalesHint": "Deaktivierte Sprachen werden im Umschalter ausgeblendet; direkte URLs leiten zur Standardsprache um.",
+    "defaultLocale": "Standardsprache",
+    "sectionContacts": "Kontakte",
+    "phoneDisplay": "Telefon",
+    "email": "E-Mail",
+    "address": "Adresse",
+    "hours": "Öffnungszeiten",
+    "telegramUrl": "Telegram-URL",
+    "sectionCompany": "Unternehmen",
+    "companyName": "Name",
+    "companyLegalName": "Juristischer Name",
+    "companyTaxId": "Steuer-ID",
+    "save": "Speichern",
+    "saving": "Speichern…",
+    "toastSaved": "Einstellungen gespeichert",
+    "errorVALIDATION": "Formularfelder prüfen",
+    "errorDEFAULT_LOCALE": "Die Standardsprache muss aktiviert sein",
+    "errorLOCALES_REQUIRED": "Mindestens eine Sprache aktivieren",
+    "errorSAVE_FAILED": "Speichern fehlgeschlagen"
   },
   "FinanceAdmin": {
     "title": "Finanzen",
@@ -1470,7 +1503,7 @@
     },
     "address": {
       "label": "Adresse",
-      "value": "Kiew, Ukraine"
+      "value": "Luzk"
     },
     "hours": {
       "label": "Öffnungszeiten",

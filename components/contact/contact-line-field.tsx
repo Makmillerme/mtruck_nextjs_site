@@ -1,11 +1,10 @@
 "use client";
 
+import { HairMark } from "@/components/visual/octilinear-field";
 import {
-  Hairline,
-  HairMark,
-  hairlinePath,
-} from "@/components/visual/octilinear-field";
-import { contactAtmosphere } from "@/lib/visual/contact-atmosphere";
+  contactArcPath,
+  contactAtmosphere,
+} from "@/lib/visual/contact-atmosphere";
 import { useLayoutEffect, useRef, useState } from "react";
 
 function useBoxSize() {
@@ -26,7 +25,9 @@ function useBoxSize() {
   return { ref, box };
 }
 
-/** Octilinear yard on navy. Measured in CSS px so 45° / chamfer stay true. */
+/**
+ * Navy plate behind #contact-atmosphere — signal arcs, not about’s hatch.
+ */
 export default function ContactLineField() {
   const { ref, box } = useBoxSize();
   const ready = box.w > 8 && box.h > 8;
@@ -35,10 +36,11 @@ export default function ContactLineField() {
   return (
     <div
       ref={ref}
-      data-header-surface="dark"
       className="pointer-events-none absolute inset-0 overflow-hidden text-white"
       aria-hidden
     >
+      <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_12%_78%,rgb(16_52_78_/_0.78)_0%,transparent_62%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(45%_40%_at_88%_28%,rgb(10_28_48_/_0.45)_0%,transparent_70%)]" />
       {field ? (
         <svg
           width="100%"
@@ -48,15 +50,15 @@ export default function ContactLineField() {
           className="absolute inset-0 size-full"
           fill="none"
         >
-          {field.strokes.map((stroke) => (
-            <Hairline
-              key={stroke.id}
-              d={hairlinePath(stroke.points, {
-                corner: stroke.corner,
-                radius: stroke.radius,
-                closed: stroke.closed,
-              })}
-              opacity={stroke.opacity}
+          {field.arcs.map((arc) => (
+            <path
+              key={arc.id}
+              d={contactArcPath(arc.cx, arc.cy, arc.r, arc.start, arc.end)}
+              stroke="currentColor"
+              strokeWidth={1}
+              strokeOpacity={arc.opacity}
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
             />
           ))}
           {field.marks.map((mark) => (
@@ -65,13 +67,12 @@ export default function ContactLineField() {
               x={mark.x}
               y={mark.y}
               size={mark.size}
-              opacity={0.4}
+              opacity={mark.opacity ?? 0.3}
             />
           ))}
         </svg>
       ) : null}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#061020]/50 via-[#061020]/15 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#061020]/35 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#061020]/45 via-transparent to-[#061020]/35" />
     </div>
   );
 }

@@ -83,7 +83,7 @@ export default function WorkshopRows({
           <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="relative aspect-square overflow-hidden rounded-sm lg:col-span-5">
               <Image
-                src="/images/hero.webp"
+                src="/images/workshop.webp"
                 alt=""
                 fill
                 className="object-cover object-[55%_40%]"

@@ -6,19 +6,37 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { submitPartnershipInquiryAction } from "@/utils/actions";
-import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useMemo, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { LuLoader } from "react-icons/lu";
 
 const fieldClass =
   "border-background/20 bg-background/10 text-background placeholder:text-background/50 focus-visible:border-primary focus-visible:ring-primary";
 
-function SubmitInquiryButton({ label }: { label: string }) {
+const emailOk = (value: string) =>
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+
+function SubmitInquiryButton({
+  label,
+  disabled,
+}: {
+  label: string;
+  disabled?: boolean;
+}) {
   const { pending } = useFormStatus();
+  const isDisabled = Boolean(disabled) || pending;
 
   return (
-    <Button type="submit" size="lg" disabled={pending} className="w-full">
-      {pending ? <Loader2 className="mr-2 size-4 animate-spin" aria-hidden /> : null}
+    <Button
+      type="submit"
+      size="lg"
+      disabled={isDisabled}
+      className="w-full disabled:pointer-events-none disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground disabled:hover:bg-muted"
+    >
+      {pending ? (
+        <LuLoader className="size-4 animate-spin" aria-hidden />
+      ) : null}
       {label}
     </Button>
   );
@@ -26,6 +44,19 @@ function SubmitInquiryButton({ label }: { label: string }) {
 
 export default function PartnershipForm() {
   const t = useTranslations("PartnershipSection");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [message, setMessage] = useState("");
+
+  const canSubmit = useMemo(() => {
+    return (
+      name.trim().length >= 2 &&
+      emailOk(email) &&
+      company.trim().length >= 2 &&
+      message.trim().length >= 10
+    );
+  }, [name, email, company, message]);
 
   return (
     <FormContainer action={submitPartnershipInquiryAction}>
@@ -42,6 +73,8 @@ export default function PartnershipForm() {
               autoComplete="name"
               placeholder={t("namePlaceholder")}
               className={fieldClass}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
             />
           </div>
           <div className="space-y-2">
@@ -56,6 +89,8 @@ export default function PartnershipForm() {
               autoComplete="email"
               placeholder={t("emailPlaceholder")}
               className={fieldClass}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
             />
           </div>
         </div>
@@ -70,6 +105,8 @@ export default function PartnershipForm() {
             autoComplete="organization"
             placeholder={t("companyPlaceholder")}
             className={fieldClass}
+            value={company}
+            onChange={(event) => setCompany(event.target.value)}
           />
         </div>
         <div className="space-y-2">
@@ -83,9 +120,11 @@ export default function PartnershipForm() {
             rows={4}
             placeholder={t("messagePlaceholder")}
             className={`${fieldClass} resize-none`}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
           />
         </div>
-        <SubmitInquiryButton label={t("submit")} />
+        <SubmitInquiryButton label={t("submit")} disabled={!canSubmit} />
       </div>
     </FormContainer>
   );

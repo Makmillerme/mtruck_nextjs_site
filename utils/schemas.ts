@@ -109,7 +109,15 @@ export const updateAccountProfileSchema = z.object({
   phone: z
     .string()
     .trim()
-    .transform((value) => value.replace(/\s+/g, " "))
+    .transform((value) => {
+      const compact = value.replace(/\s+/g, " ");
+      const digits = compact.replace(/\D/g, "");
+      // Mask prefix only (+38 / +38 () → treat as cleared.
+      if (!digits || digits === "3" || digits === "38" || digits === "380") {
+        return "";
+      }
+      return compact;
+    })
     .refine(
       (value) => value === "" || /^\+?[\d\s()-]{10,20}$/.test(value),
       { message: "Enter a valid phone number." }

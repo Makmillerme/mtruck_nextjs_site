@@ -114,3 +114,16 @@ export async function setUserPrimaryPhone(
     });
   }
 }
+
+/** Remove one additional (non-primary) phone from admin sheet. */
+export async function deleteUserAdditionalPhone(
+  userId: string,
+  rawPhone: string
+): Promise<boolean> {
+  const phoneNorm = normalizePhoneKey(rawPhone);
+  if (!phoneNorm) return false;
+  const result = await db.userPhone.deleteMany({
+    where: { userId, phoneNorm },
+  });
+  return result.count > 0;
+}

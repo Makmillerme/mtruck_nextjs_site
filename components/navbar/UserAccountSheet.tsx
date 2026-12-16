@@ -63,7 +63,7 @@ export default function UserAccountSheet({
           <LuMenu className="size-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent>
+      <SheetContent className="pt-14">
         <SheetHeader>
           <SheetTitle className="sr-only">{t("account")}</SheetTitle>
           {user ? (

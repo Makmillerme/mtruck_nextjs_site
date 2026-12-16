@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { CardSignInButton } from "@/components/form/Buttons";
 import ProductBuyBox from "@/components/single-product/product-buy-box";
-import ProductBuyBoxContact from "@/components/single-product/product-buy-box-contact";
 import ProductDealerCard from "@/components/single-product/product-dealer-card";
 import ProductGallery from "@/components/single-product/product-gallery";
 import ProductHowtoSection from "@/components/single-product/product-howto-section";
@@ -280,7 +279,6 @@ export default function UiLabPdp() {
               Залишити заявку
             </Button>
           }
-          contact={<ProductBuyBoxContact />}
         />
       </div>
 
@@ -429,10 +427,9 @@ export default function UiLabPdp() {
 
       <ProductDealerCard
         title="Майданчик і контакти"
-        address="Київ, Проспект Перемоги, 1"
+        address="Луцьк"
         hours="Пн–Пт: 9:00–18:00"
-        phoneValue="+380 44 123 45 67"
-        phoneHref="tel:+380441234567"
+        telegramUrl="https://t.me/mtruck_sales"
         telegramLabel="Telegram"
         visitHint="Приїзд за попередньою домовленістю."
         inquiryCta={

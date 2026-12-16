@@ -215,6 +215,23 @@ model FinanceSettings {
   updatedAt                DateTime            @updatedAt
 }
 
+/// Singleton public site settings (CMS «Загальне»).
+model SiteSettings {
+  id               String   @id @default("default")
+  regionCode       String   @default("UA")
+  enabledLocales   Json
+  defaultLocale    String   @default("uk")
+  phoneDisplay     String
+  email            String
+  address          String
+  hours            String
+  telegramUrl      String
+  companyName      String   @default("M-TRUCK")
+  companyLegalName String?
+  companyTaxId     String?
+  updatedAt        DateTime @updatedAt
+}
+
 model Product {
   id             String               @id @default(uuid())
   name           String

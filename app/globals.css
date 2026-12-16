@@ -77,7 +77,9 @@
     min-height: 100dvh;
     scroll-behavior: auto;
     /*
-     * Thin scrollbar canon everywhere (html + .app-scroll).
+     * Thin scrollbar canon (all screens): html document + any `.app-scroll`
+     * surface (Sheet, Dialog, filters, lightbox, …). Overlay primitives must
+     * include `app-scroll` when they overflow — see `.cursor/rules/scrollbar-canon.mdc`.
      * scrollbar-gutter: auto on mobile — `stable` reserves a right strip and
      * breaks L/R content insets on phones (OnePlus/Android Chrome).
      */
@@ -148,6 +150,13 @@
     --primary: 0 0% 100%;
     --primary-foreground: 222 47% 11%;
     --ring: 0 0% 100%;
+  }
+
+  /* Nested light surfaces (e.g. white form card on navy) restore navy primary. */
+  [data-header-surface="light"] {
+    --primary: 222 47% 11%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 222 47% 11%;
   }
 }
 
@@ -305,13 +314,29 @@
 
 
 /*
-  Radix (react-remove-scroll) injects body[data-scroll-locked] { margin-right: scrollbar !important }.
-  html already reserves that width with scrollbar-gutter: stable, so the extra margin shifts the layout left.
-  Unlayered + higher specificity so this wins over the injected stylesheet.
+  Scroll-lock canon (all viewports) — Sheet / Dialog / modal overlays:
+
+  Radix (react-remove-scroll) sets body[data-scroll-locked] margin-right + 
+  --removed-body-scroll-bar-size when the document scrollbar is removed.
+
+  • < md: gutter is `auto`. Keep Radix margin; pull fixed chrome by the CSS var
+    so header/glass (inset-x-0) do not stretch into the vanished scrollbar.
+  • md+: gutter is `stable` (space already reserved). Kill Radix margin AND zero
+    the CSS var so fixed chrome does not double-shrink.
+
+  Fixed site chrome must always follow --removed-body-scroll-bar-size.
 */
-html body[data-scroll-locked] {
-  margin-right: 0 !important;
-  padding-right: 0 !important;
+@media (min-width: 768px) {
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+    --removed-body-scroll-bar-size: 0px;
+  }
+}
+
+html body[data-scroll-locked] .site-header,
+html body[data-scroll-locked] .site-header-glass {
+  right: var(--removed-body-scroll-bar-size, 0px);
 }
 
 /*

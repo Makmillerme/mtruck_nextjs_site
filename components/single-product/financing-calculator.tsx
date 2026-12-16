@@ -209,47 +209,53 @@ export default function FinancingCalculator({
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
             {t("financingFrom")}
           </p>
-          <div className="grid gap-1 lg:justify-items-end">
-            <p className="text-3xl font-extrabold tabular-nums tracking-tight text-foreground sm:text-4xl sm:leading-none">
-              {money(quote.monthly)}
-            </p>
-            {offer.lines.slice(1).map((line) => (
-              <p
-                key={line.currencyCode}
-                className="text-lg font-bold tabular-nums tracking-tight text-foreground sm:text-xl"
-              >
-                {money(quote.monthly, line.perMain, line.currencyCode)}
+          <div className="flex w-full items-start justify-between gap-4 lg:flex-col lg:items-end">
+            {facts.length > 0 ? (
+              <dl className="grid min-w-0 flex-1 gap-2 lg:order-2 lg:w-full lg:border-t lg:border-border lg:pt-4">
+                {facts.map((fact) => (
+                  <div
+                    key={fact.key}
+                    className="flex items-start justify-between gap-3 text-sm lg:gap-4"
+                  >
+                    <dt className="text-muted-foreground">{fact.label}</dt>
+                    <dd className="grid justify-items-end gap-0.5 text-right">
+                      <span className="font-medium tabular-nums text-foreground">
+                        {fact.kind === "money" ? money(fact.amount) : fact.text}
+                      </span>
+                      {fact.kind === "money"
+                        ? extras.map((line) => (
+                            <span
+                              key={line.currencyCode}
+                              className="font-medium tabular-nums text-muted-foreground"
+                            >
+                              {money(fact.amount, line.perMain, line.currencyCode)}
+                            </span>
+                          ))
+                        : null}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <div className="min-w-0 flex-1 lg:hidden" aria-hidden />
+            )}
+            <div className="grid shrink-0 gap-1 text-right lg:order-1 lg:justify-items-end">
+              <p className="text-3xl font-extrabold tabular-nums tracking-tight text-foreground sm:text-4xl sm:leading-none">
+                {money(quote.monthly)}
               </p>
-            ))}
-          </div>
-          <p className="text-sm text-muted-foreground">{t("financingMonthly")}</p>
-          {facts.length > 0 ? (
-            <dl className="grid w-full gap-2 border-t border-border pt-4">
-              {facts.map((fact) => (
-                <div
-                  key={fact.key}
-                  className="flex items-start justify-between gap-4 text-sm"
+              {offer.lines.slice(1).map((line) => (
+                <p
+                  key={line.currencyCode}
+                  className="text-lg font-bold tabular-nums tracking-tight text-foreground sm:text-xl"
                 >
-                  <dt className="text-muted-foreground">{fact.label}</dt>
-                  <dd className="grid justify-items-end gap-0.5 text-right">
-                    <span className="font-medium tabular-nums text-foreground">
-                      {fact.kind === "money" ? money(fact.amount) : fact.text}
-                    </span>
-                    {fact.kind === "money"
-                      ? extras.map((line) => (
-                          <span
-                            key={line.currencyCode}
-                            className="font-medium tabular-nums text-muted-foreground"
-                          >
-                            {money(fact.amount, line.perMain, line.currencyCode)}
-                          </span>
-                        ))
-                      : null}
-                  </dd>
-                </div>
+                  {money(quote.monthly, line.perMain, line.currencyCode)}
+                </p>
               ))}
-            </dl>
-          ) : null}
+              <p className="text-sm text-muted-foreground">
+                {t("financingMonthly")}
+              </p>
+            </div>
+          </div>
           <p className="max-w-md text-xs leading-relaxed text-muted-foreground lg:justify-self-end">
             {t("financingDisclaimer")}
           </p>

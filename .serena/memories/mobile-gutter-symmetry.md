@@ -20,4 +20,5 @@ Caveat: Next Dev Tools issues overlay sets body `padding-right:10px; overflow:hi
 
 ### Related (still valid)
 - globals.css: thin scrollbar; scrollbar-gutter stable only md+; page-container padding-inline max(1.25rem, safe-area).
+- Mobile Sheet jump: leave Radix `margin-right` on `body[data-scroll-locked]` below md; only cancel it from md+ (see known-issues).
 - Locale layout viewportFit cover.

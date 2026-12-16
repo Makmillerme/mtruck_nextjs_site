@@ -66,15 +66,15 @@ export default function AboutIntro({
                 {tiles.map(({ key, index, icon: Icon, title: tileTitle, text }) => (
                   <li
                     key={key}
-                    className="flex flex-col gap-3 bg-[#061020] p-4 sm:p-5"
+                    className="flex flex-col gap-4 bg-[#061020] p-5 sm:p-6"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono text-sm tabular-nums tracking-[0.18em] text-background/40">
+                      <span className="font-mono text-3xl tabular-nums tracking-tight text-background/25">
                         {index}
                       </span>
                       <Icon className="size-4 text-background/50" aria-hidden />
                     </div>
-                    <h3 className="text-lg font-black tracking-tight sm:text-xl">
+                    <h3 className="text-lg font-black tracking-tight text-background">
                       {tileTitle}
                     </h3>
                     <p className="mt-auto text-sm leading-relaxed text-background/65">

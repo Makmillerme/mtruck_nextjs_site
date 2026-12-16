@@ -1,0 +1,32 @@
+---
+description: First-fold clearance under fixed glass header (all public pages)
+alwaysApply: true
+---
+
+# Page top vs glass header
+
+ShopNavbar: flow spacer (`h-14` / `lg:h-16`) + fixed glass. **All public marketing first folds** pull under the glass the same way — header stays translucent over the band.
+
+## Canon (everywhere)
+
+```
+-mt-14 pt-16 lg:-mt-16 lg:pt-20
+```
+
+- Cancels the spacer, then clears the fixed bar so titles are not clipped.
+- Dark bands: also `data-header-surface="dark"`.
+- Light bands (FAQ `bg-secondary`): same negative margin — glass chameleon goes light.
+
+## Examples
+
+| Page | First fold |
+|------|------------|
+| `/` | `#hero` |
+| `/services` | `#about` |
+| `/contact` | `#contact-atmosphere` (AboutLineField + LineFrame, як `#about`) |
+| `/partnership` | `#partners` |
+| `/faq` | `#faq` |
+
+## Out of scope
+
+Catalog / PDP / account / admin keep normal flow under the spacer (toolbars, not hero folds).

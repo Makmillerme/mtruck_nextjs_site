@@ -250,7 +250,6 @@ export default function ProductBuyBox({
   actions,
   cta,
   secondaryCta,
-  contact,
   className,
 }: {
   categoryLabel?: string | null;
@@ -278,8 +277,6 @@ export default function ProductBuyBox({
   actions?: ReactNode;
   cta?: ReactNode;
   secondaryCta?: ReactNode;
-  /** Phone / Telegram / hours under CTAs. */
-  contact?: ReactNode;
   className?: string;
 }) {
   const showFinancing = Boolean(financingLabel || financingAmount);
@@ -409,8 +406,6 @@ export default function ProductBuyBox({
             ) : null}
           </div>
         ) : null}
-
-        {contact}
       </div>
     </div>
   );

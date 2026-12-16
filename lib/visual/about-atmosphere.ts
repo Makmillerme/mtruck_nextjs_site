@@ -1,5 +1,12 @@
-import type { AtmosphereMark, AtmosphereStroke } from "@/lib/visual/contact-atmosphere";
-import type { Point } from "@/lib/visual/octilinear-path";
+import type { OctilinearPathOptions, Point } from "@/lib/visual/octilinear-path";
+
+type AtmosphereStroke = {
+  id: string;
+  points: Point[];
+  opacity: number;
+} & OctilinearPathOptions;
+
+type AtmosphereMark = { x: number; y: number; size?: number };
 
 function clamp(n: number, min: number, max: number) {
   return Math.min(max, Math.max(min, n));

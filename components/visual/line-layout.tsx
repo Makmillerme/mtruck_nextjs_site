@@ -148,11 +148,16 @@ function frameCorner(
   return corners;
 }
 
+const FRAME_GRID_FROM_MD =
+  "grid grid-cols-[0_minmax(0,1fr)_0] grid-rows-[0_minmax(0,1fr)_0] md:grid-cols-[3.5rem_minmax(0,1fr)_3.5rem] md:grid-rows-[3.5rem_minmax(0,1fr)_3.5rem]";
+
 export function LineFrame({
   children,
   connect = false,
   inset = "room",
   corners = "pair",
+  /** always = all breakpoints; md = no corner SVGs/gutters below md (phone). */
+  showFrom = "always",
   className,
 }: {
   children: ReactNode;
@@ -162,13 +167,28 @@ export function LineFrame({
   inset?: "room" | "flush";
   /** pair = Скоби diagonal; sharp/chamfer = all four match (mirror). */
   corners?: LineFrameCorners;
+  showFrom?: "always" | "md";
   className?: string;
 }) {
+  const fromMd = showFrom === "md";
+  // Keep corners in the 3×3 grid (never `hidden`/`display:none`) — removing
+  // them shifts children into the zero-width tracks and blows mobile overflow.
+  const cornerMute = fromMd
+    ? "pointer-events-none opacity-0 md:opacity-100"
+    : undefined;
   return (
-    <div className={cn(FRAME_GRID, className)}>
-      <LineCorner dir="tl" corner={frameCorner("tl", corners)} />
+    <div className={cn(fromMd ? FRAME_GRID_FROM_MD : FRAME_GRID, className)}>
+      <LineCorner
+        dir="tl"
+        corner={frameCorner("tl", corners)}
+        className={cornerMute}
+      />
       {connect ? <LineRun axis="x" align="start" /> : <span />}
-      <LineCorner dir="tr" corner={frameCorner("tr", corners)} />
+      <LineCorner
+        dir="tr"
+        corner={frameCorner("tr", corners)}
+        className={cornerMute}
+      />
       {connect ? <LineRun axis="y" align="start" /> : <span />}
       <div
         className={cn(
@@ -179,9 +199,17 @@ export function LineFrame({
         {children}
       </div>
       {connect ? <LineRun axis="y" align="end" /> : <span />}
-      <LineCorner dir="bl" corner={frameCorner("bl", corners)} />
+      <LineCorner
+        dir="bl"
+        corner={frameCorner("bl", corners)}
+        className={cornerMute}
+      />
       {connect ? <LineRun axis="x" align="end" /> : <span />}
-      <LineCorner dir="br" corner={frameCorner("br", corners)} />
+      <LineCorner
+        dir="br"
+        corner={frameCorner("br", corners)}
+        className={cornerMute}
+      />
     </div>
   );
 }
@@ -246,9 +274,12 @@ export function LineRule({
 export function LineRail({
   children,
   className,
+  align = "start",
 }: {
   children: ReactNode;
   className?: string;
+  /** Vertical align of copy beside the spine. */
+  align?: "start" | "center" | "end";
 }) {
   const { ref, box } = useBoxSize();
   const w = Math.max(box.w, 1);
@@ -268,7 +299,7 @@ export function LineRail({
   return (
     <div
       className={cn(
-        "grid grid-cols-[auto_minmax(0,1fr)] items-stretch gap-x-5 md:gap-x-8",
+        "grid h-full grid-cols-[auto_minmax(0,1fr)] items-stretch gap-x-5 md:gap-x-8",
         className
       )}
     >
@@ -288,7 +319,16 @@ export function LineRail({
           {d ? <Hairline d={d} cap="square" opacity={0.5} /> : null}
         </svg>
       </div>
-      <div className="flex min-h-0 min-w-0 flex-col justify-start gap-8 py-3">
+      <div
+        className={cn(
+          "flex min-h-0 min-w-0 flex-col gap-8 py-3",
+          align === "end"
+            ? "justify-end"
+            : align === "center"
+              ? "justify-center"
+              : "justify-start"
+        )}
+      >
         {children}
       </div>
     </div>

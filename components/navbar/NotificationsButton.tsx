@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { useSoftNavOptional } from "@/components/soft-nav/soft-nav";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -22,10 +23,6 @@ import {
 } from "@/lib/realtime/channels";
 import { getPusherClient } from "@/lib/realtime/pusher-client";
 import { cn } from "@/lib/utils";
-import {
-  markCallbackInquiriesReadAction,
-  markOrderRequestReadAction,
-} from "@/utils/actions";
 import { LuBell } from "react-icons/lu";
 
 export type NotificationPreview = {
@@ -50,6 +47,8 @@ export default function NotificationsButton({
 }) {
   const t = useTranslations("Admin");
   const pathname = usePathname();
+  const router = useRouter();
+  const softNav = useSoftNavOptional();
   const onInquiriesPage = pathname.includes("/admin/sales/inquiries");
   const [liveCount, setLiveCount] = useState(unreadCount);
   const [liveItems, setLiveItems] = useState(items);
@@ -113,6 +112,35 @@ export default function NotificationsButton({
     };
   }, [isStaff]);
 
+  /**
+   * Soft-nav only — do NOT call mark-read server actions here.
+   * Next 16.3.1 races Link/nav + revalidatePath and snaps back to the previous route.
+   * Destination pages already mark read (/admin/sales/inquiries mount, /admin/sales?edit=).
+   */
+  function goTo(
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+    optimistic: () => void
+  ) {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      optimistic();
+      return;
+    }
+    event.preventDefault();
+    optimistic();
+    if (softNav) {
+      softNav.startTransition(() => router.push(href));
+    } else {
+      router.push(href);
+    }
+  }
+
   const badge =
     liveCount > 0 ? (liveCount > 9 ? "9+" : String(liveCount)) : null;
 
@@ -155,15 +183,14 @@ export default function NotificationsButton({
                 <Link
                   href={href}
                   className="flex flex-col items-start gap-0.5"
-                  onClick={() => {
-                    setLiveItems((prev) =>
-                      prev.filter((row) => row.id !== item.id)
-                    );
-                    setLiveCount((prev) => Math.max(0, prev - 1));
-                    void (isRequest
-                      ? markOrderRequestReadAction(item.id)
-                      : markCallbackInquiriesReadAction());
-                  }}
+                  onClick={(event) =>
+                    goTo(event, href, () => {
+                      setLiveItems((prev) =>
+                        prev.filter((row) => row.id !== item.id)
+                      );
+                      setLiveCount((prev) => Math.max(0, prev - 1));
+                    })
+                  }
                 >
                   <span className="text-sm font-medium">
                     {isRequest
@@ -185,16 +212,17 @@ export default function NotificationsButton({
             <DropdownMenuItem asChild>
               <Link
                 href="/admin/sales/inquiries"
-                onClick={() => {
-                  setLiveItems((prev) =>
-                    prev.filter((row) => row.kind !== "inquiry")
-                  );
-                  setLiveCount(
-                    liveItems.filter((row) => row.kind === "vehicle-request")
-                      .length
-                  );
-                  void markCallbackInquiriesReadAction();
-                }}
+                onClick={(event) =>
+                  goTo(event, "/admin/sales/inquiries", () => {
+                    setLiveItems((prev) =>
+                      prev.filter((row) => row.kind !== "inquiry")
+                    );
+                    setLiveCount(
+                      liveItems.filter((row) => row.kind === "vehicle-request")
+                        .length
+                    );
+                  })
+                }
               >
                 {t("notificationsViewAll")}
               </Link>

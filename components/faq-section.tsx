@@ -15,7 +15,7 @@ export default async function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="full-bleed section-spacing scroll-mt-16 bg-secondary"
+      className="full-bleed -mt-14 scroll-mt-16 bg-secondary pt-16 pb-16 md:pb-24 lg:-mt-16 lg:pt-20"
     >
       <div className="page-container">
         <header className="mx-auto mb-12 max-w-2xl text-center lg:mb-16">

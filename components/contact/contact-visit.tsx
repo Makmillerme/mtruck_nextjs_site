@@ -66,7 +66,7 @@ export default function ContactVisit({
           ) : null}
         </div>
 
-        <ul className="grid gap-8 border-t border-border pt-8 sm:grid-cols-3">
+        <ul className="grid min-w-0 grid-cols-1 gap-8 border-t border-border pt-8 sm:grid-cols-3">
           {rows.map((row) => {
             const Icon = row.icon;
             const body = (

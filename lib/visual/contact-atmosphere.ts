@@ -1,194 +1,89 @@
-import type { OctilinearPathOptions, Point } from "@/lib/visual/octilinear-path";
+/**
+ * /contact atmosphere — signal arcs, biased lower-left
+ * (lighting + arcs mirrored vs previous lower-right).
+ */
 
-export type AtmosphereStroke = {
+export type ContactArc = {
   id: string;
-  points: Point[];
+  cx: number;
+  cy: number;
+  r: number;
+  start: number;
+  end: number;
   opacity: number;
-} & OctilinearPathOptions;
+};
 
-export type AtmosphereMark = { x: number; y: number; size?: number };
+export type ContactMark = { x: number; y: number; size?: number; opacity?: number };
 
 function clamp(n: number, min: number, max: number) {
   return Math.min(max, Math.max(min, n));
 }
 
-/** Yard plan for /contact: скоби + driveway + chamfered pad. Coordinates in CSS px. */
+function polar(cx: number, cy: number, r: number, a: number): [number, number] {
+  return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+}
+
+export function contactArcPath(
+  cx: number,
+  cy: number,
+  r: number,
+  start: number,
+  end: number
+): string {
+  const [x1, y1] = polar(cx, cy, r, start);
+  const [x2, y2] = polar(cx, cy, r, end);
+  const sweep = end - start;
+  const large = Math.abs(sweep) > Math.PI ? 1 : 0;
+  const sweepFlag = sweep >= 0 ? 1 : 0;
+  return `M ${x1} ${y1} A ${r} ${r} 0 ${large} ${sweepFlag} ${x2} ${y2}`;
+}
+
 export function contactAtmosphere(
   width: number,
   height: number
-): { strokes: AtmosphereStroke[]; marks: AtmosphereMark[] } {
+): { arcs: ContactArc[]; marks: ContactMark[] } {
   const w = Math.max(width, 1);
   const h = Math.max(height, 1);
-  const inset = w < 480 ? 28 : 48;
-  const arm = clamp(Math.min(w, h) * 0.15, 72, 148);
-  const step = clamp(Math.min(w, h) * 0.07, 48, 88);
-  const radius = clamp(step * 0.45, 16, 32);
-  const tick = clamp(step * 0.4, 20, 32);
-  const L = inset;
-  const T = inset;
-  const R = w - inset;
-  const B = h - inset;
   const wide = w >= 720;
+  const base = Math.min(w, h);
 
-  const strokes: AtmosphereStroke[] = [
-    {
-      id: "tl",
-      points: [
-        [L, T + arm],
-        [L, T],
-        [L + arm, T],
-      ],
-      opacity: 0.38,
-    },
-    {
-      id: "tr",
-      points: [
-        [R - arm, T],
-        [R, T],
-        [R, T + arm],
-      ],
-      corner: "chamfer",
-      radius,
-      opacity: 0.38,
-    },
-    {
-      id: "bl",
-      points: [
-        [L, B - arm],
-        [L, B],
-        [L + arm, B],
-      ],
-      corner: "chamfer",
-      radius,
-      opacity: 0.38,
-    },
-    {
-      id: "br",
-      points: [
-        [R - arm, B],
-        [R, B],
-        [R, B - arm],
-      ],
-      opacity: 0.38,
-    },
-  ];
+  // Lower-left anchor — mirrored from previous lower-right.
+  const cx = wide ? w * 0.12 : w * 0.08;
+  const cy = wide ? h * 0.72 : h * 0.78;
 
-  const marks: AtmosphereMark[] = [];
-  const railX = L + clamp(w * 0.05, 40, 72);
-  const topY = T + 28;
+  const radii = wide
+    ? [0.22, 0.36, 0.52, 0.72, 0.94].map((f) => clamp(base * f, 64, 520))
+    : [0.28, 0.48, 0.72].map((f) => clamp(base * f, 56, 280));
 
+  // Open toward content (right / up-right).
+  const start = Math.PI * 0.82;
+  const end = Math.PI * 1.92;
+
+  const arcs: ContactArc[] = radii.map((r, i) => ({
+    id: `arc-${i}`,
+    cx,
+    cy,
+    r,
+    start,
+    end,
+    opacity: clamp(0.2 - i * 0.028, 0.08, 0.2),
+  }));
+
+  const marks: ContactMark[] = [];
   if (wide) {
-    const lotL = Math.max(railX + step * 2 + 96, w * 0.5);
-    const lotT = T + 28;
-    const lotR = R - 8;
-    const lotB = clamp(h * 0.4, lotT + step + 72, h * 0.48);
-    const midY = clamp(h * 0.4, topY + step + 48, lotB);
-    const runY = midY + step;
-    const enterX = lotL;
-    const enterY = lotT;
-
-    strokes.push({
-      id: "drive",
-      points: [
-        [railX, topY],
-        [railX, midY],
-        [railX + step, runY],
-        [enterX - step, runY],
-        [enterX, midY],
-        [enterX, lotT + step],
-        [enterX + step, enterY],
-      ],
-      corner: "chamfer",
-      radius,
-      opacity: 0.5,
-    });
-
-    strokes.push({
-      id: "lot",
-      points: [
-        [lotL, lotT],
-        [lotR - step, lotT],
-        [lotR, lotT + step],
-        [lotR, lotB],
-        [lotL, lotB],
-      ],
-      corner: "chamfer",
-      radius,
-      closed: true,
-      opacity: 0.28,
-    });
-
-    if (lotR - lotL > 220) {
-      strokes.push({
-        id: "bay",
-        points: [
-          [lotL + 48, lotB - 40],
-          [lotL + 48, lotT + 64],
-          [lotR - 48, lotT + 64],
-        ],
-        corner: "chamfer",
-        radius: 16,
-        opacity: 0.22,
-      });
-    }
-
-    const span = midY - topY;
-    for (const t of [0.28, 0.5, 0.72]) {
-      const y = topY + span * t;
-      strokes.push({
-        id: `tick-${t}`,
-        points: [
-          [railX, y],
-          [railX + tick, y + tick],
-        ],
-        opacity: 0.3,
-      });
-    }
-
+    const mid = radii[2] ?? radii[0];
+    const tip = polar(cx, cy, mid, start + (end - start) * 0.35);
+    const tip2 = polar(cx, cy, radii[1] ?? mid, start + (end - start) * 0.7);
     marks.push(
-      { x: railX, y: topY, size: 5 },
-      { x: enterX + step, y: enterY, size: 5 },
-      { x: lotR, y: lotB, size: 4 }
+      { x: tip[0], y: tip[1], size: 4, opacity: 0.34 },
+      { x: tip2[0], y: tip2[1], size: 3, opacity: 0.28 },
+      { x: cx + mid * 0.15, y: cy - mid * 0.55, size: 3, opacity: 0.22 }
     );
   } else {
-    const midY = h * 0.46;
-    const runY = Math.min(midY + step, B - 96);
-
-    strokes.push({
-      id: "drive",
-      points: [
-        [railX, topY],
-        [railX, midY],
-        [railX + step, runY],
-        [Math.min(R - arm, railX + step + w * 0.55), runY],
-      ],
-      corner: "chamfer",
-      radius,
-      opacity: 0.5,
-    });
-
-    const span = midY - topY;
-    for (const t of [0.34, 0.66]) {
-      const y = topY + span * t;
-      strokes.push({
-        id: `tick-${t}`,
-        points: [
-          [railX, y],
-          [railX + tick, y + tick],
-        ],
-        opacity: 0.3,
-      });
-    }
-
-    marks.push(
-      { x: railX, y: topY, size: 5 },
-      {
-        x: Math.min(R - arm, railX + step + w * 0.55),
-        y: runY,
-        size: 4,
-      }
-    );
+    const mid = radii[1] ?? radii[0];
+    const tip = polar(cx, cy, mid, start + (end - start) * 0.45);
+    marks.push({ x: tip[0], y: tip[1], size: 3.5, opacity: 0.3 });
   }
 
-  return { strokes, marks };
+  return { arcs, marks };
 }

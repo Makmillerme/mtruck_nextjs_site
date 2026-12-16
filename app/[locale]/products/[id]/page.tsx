@@ -16,7 +16,6 @@ import FavoriteToggleButton from "@/components/products/FavoriteToggleButton";
 import ShareButton from "@/components/single-product/ShareButton";
 import ProductGallery from "@/components/single-product/product-gallery";
 import ProductBuyBox from "@/components/single-product/product-buy-box";
-import ProductBuyBoxContact from "@/components/single-product/product-buy-box-contact";
 import ProductDealerCard from "@/components/single-product/product-dealer-card";
 import ProductDetailsTabs from "@/components/single-product/product-details-tabs";
 import ProductHowtoSection from "@/components/single-product/product-howto-section";
@@ -40,6 +39,7 @@ import { getBuyerCurrencyCookie } from "@/lib/finance/buyer-currency";
 import FinancingCalculator from "@/components/single-product/financing-calculator";
 import { resolveStorefrontPriceDisplay } from "@/lib/finance/storefront-card-price";
 import { fetchCardPreviewLayoutsByNodeIds } from "@/lib/catalog/card-preview";
+import { getSiteSettings } from "@/lib/site/settings";
 import {
   fetchProductPageLayoutsByNodeIds,
   resolveProductPageLayout,
@@ -102,13 +102,13 @@ export async function generateMetadata(props: {
 
 async function SingleProductPage(props: { params: Promise<{ id: string }> }) {
   const params = await props.params;
-  const [product, locale, t, tFinance, tFooter, session, buyerCurrency] =
+  const [product, locale, t, tFinance, site, session, buyerCurrency] =
     await Promise.all([
       fetchSingleProduct(params.id),
       getLocale(),
       getTranslations("Product"),
       getTranslations("FinanceAdmin"),
-      getTranslations("Footer"),
+      getSiteSettings(),
       getSession(),
       getBuyerCurrencyCookie(),
     ]);
@@ -414,7 +414,6 @@ async function SingleProductPage(props: { params: Promise<{ id: string }> }) {
             }
             cta={canOrder ? <CatalogOrderTrigger /> : null}
             secondaryCta={offerCta}
-            contact={<ProductBuyBoxContact />}
           />
         </div>
 
@@ -486,10 +485,9 @@ async function SingleProductPage(props: { params: Promise<{ id: string }> }) {
 
         <ProductDealerCard
           title={t("dealerTitle")}
-          address={tFooter("address")}
-          hours={tFooter("hours")}
-          phoneValue={tFooter("phone.value")}
-          phoneHref={tFooter("phone.href")}
+          address={site.address}
+          hours={site.hours}
+          telegramUrl={site.telegramUrl}
           telegramLabel={t("contactTelegram")}
           visitHint={t("dealerVisitHint")}
           inquiryCta={
